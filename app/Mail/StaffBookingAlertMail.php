@@ -17,9 +17,7 @@ class StaffBookingAlertMail extends Mailable
     use Queueable;
     use SerializesModels;
 
-    public function __construct(public Booking $booking)
-    {
-    }
+    public function __construct(public Booking $booking) {}
 
     public function envelope(): Envelope
     {

@@ -22,7 +22,6 @@ class FeatureService
         return $this->enabled('phase_two');
     }
 
-    /** @param string ...$features */
     public function anyEnabled(string ...$features): bool
     {
         foreach ($features as $feature) {

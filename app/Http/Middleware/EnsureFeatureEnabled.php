@@ -16,9 +16,7 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class EnsureFeatureEnabled
 {
-    public function __construct(private readonly FeatureService $features)
-    {
-    }
+    public function __construct(private readonly FeatureService $features) {}
 
     public function handle(Request $request, Closure $next, string ...$features): Response
     {

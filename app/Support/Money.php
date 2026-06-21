@@ -15,8 +15,7 @@ final class Money
     public function __construct(
         public readonly int $amountMinor,
         public readonly string $currency = 'LKR',
-    ) {
-    }
+    ) {}
 
     public static function of(int $amountMinor, ?string $currency = null): self
     {

@@ -21,8 +21,7 @@ class BookingService
     public function __construct(
         private readonly ReferenceGenerator $references,
         private readonly SettingService $settings,
-    ) {
-    }
+    ) {}
 
     /**
      * Create a public-web booking inside one transaction (spec §22):

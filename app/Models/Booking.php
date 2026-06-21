@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Enums\BookingSource;
 use App\Enums\BookingStatus;
+use App\Support\PhoneNumber;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -77,7 +78,7 @@ class Booking extends Model
             return $query;
         }
 
-        $normalisedPhone = \App\Support\PhoneNumber::normalise($term);
+        $normalisedPhone = PhoneNumber::normalise($term);
 
         return $query->where(function (Builder $q) use ($term, $normalisedPhone) {
             $q->where('reference', 'like', "%{$term}%")

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\BookingViewerAuth;
 use App\Http\Middleware\EnsureFeatureEnabled;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
@@ -20,7 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'feature' => EnsureFeatureEnabled::class,
-            'booking-viewer' => \App\Http\Middleware\BookingViewerAuth::class,
+            'booking-viewer' => BookingViewerAuth::class,
         ]);
 
         // Trust the X-Forwarded-* headers from the Core++ proxy so isSecure()
