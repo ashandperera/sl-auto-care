@@ -24,7 +24,8 @@ class BusinessContentSeeder extends Seeder
 
         $confirmedKeys = [
             'business.name', 'business.tagline', 'business.address', 'business.phone',
-            'business.whatsapp', 'business.email', 'business.map_url', 'business.landmark',
+            'business.whatsapp', 'business.email', 'business.map_url', 'business.map_lat',
+            'business.map_lng', 'business.map_embed_url', 'business.landmark',
             'business.directions', 'business.hours', 'business.areas_served',
             'social.facebook', 'social.instagram',
             'seo.default_title', 'seo.default_description',
