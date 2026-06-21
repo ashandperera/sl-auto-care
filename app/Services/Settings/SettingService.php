@@ -19,30 +19,31 @@ class SettingService
 
     /** @var array<string, array{type:string, default:mixed, group:string, label:string}> */
     public const DEFINITIONS = [
-        // --- Business identity & contact (UNCONFIRMED placeholders) ---
+        // --- Business identity & contact (confirmed from owner brochure/profile) ---
         'business.name' => ['type' => 'string', 'default' => 'S&L Auto Care', 'group' => 'business', 'label' => 'Business name'],
-        'business.tagline' => ['type' => 'string', 'default' => 'Trusted professional vehicle care in Makola', 'group' => 'business', 'label' => 'Tagline'],
-        'business.address' => ['type' => 'text', 'default' => '[PLACEHOLDER — confirm] Makola, Sri Lanka', 'group' => 'business', 'label' => 'Workshop address'],
-        'business.phone' => ['type' => 'string', 'default' => '[PLACEHOLDER] +94 00 000 0000', 'group' => 'business', 'label' => 'Primary phone'],
-        'business.whatsapp' => ['type' => 'string', 'default' => '[PLACEHOLDER] +94 00 000 0000', 'group' => 'business', 'label' => 'WhatsApp number'],
-        'business.email' => ['type' => 'email', 'default' => 'official@yourdomain.com', 'group' => 'business', 'label' => 'Official email'],
-        'business.map_lat' => ['type' => 'string', 'default' => '6.9000', 'group' => 'business', 'label' => 'Map latitude (placeholder)'],
-        'business.map_lng' => ['type' => 'string', 'default' => '79.9000', 'group' => 'business', 'label' => 'Map longitude (placeholder)'],
-        'business.map_url' => ['type' => 'url', 'default' => 'https://maps.google.com/?q=Makola+Sri+Lanka', 'group' => 'business', 'label' => 'Google Maps URL'],
+        'business.tagline' => ['type' => 'string', 'default' => 'We Take Care of Your Vehicle', 'group' => 'business', 'label' => 'Tagline'],
+        'business.address' => ['type' => 'text', 'default' => "S&L Auto Care\n329/3 Makola Road,\nKiribathgoda 11850,\nMakola, Sri Lanka", 'group' => 'business', 'label' => 'Workshop address'],
+        'business.phone' => ['type' => 'string', 'default' => '+94 11 442 2699', 'group' => 'business', 'label' => 'Primary phone (landline)'],
+        'business.whatsapp' => ['type' => 'string', 'default' => '+94 77 370 0499', 'group' => 'business', 'label' => 'WhatsApp / mobile number'],
+        'business.email' => ['type' => 'email', 'default' => 'sandlautocare@outlook.com', 'group' => 'business', 'label' => 'Official email'],
+        'business.map_lat' => ['type' => 'string', 'default' => '', 'group' => 'business', 'label' => 'Map latitude (confirm exact pin)'],
+        'business.map_lng' => ['type' => 'string', 'default' => '', 'group' => 'business', 'label' => 'Map longitude (confirm exact pin)'],
+        'business.map_url' => ['type' => 'url', 'default' => 'https://www.google.com/maps/search/?api=1&query=S%20and%20L%20Auto%20Care%2C%20329%20Makola%20Road%2C%20Kiribathgoda', 'group' => 'business', 'label' => 'Google Maps URL'],
         'business.map_embed_url' => ['type' => 'url', 'default' => '', 'group' => 'business', 'label' => 'Map embed URL (optional)'],
-        'business.landmark' => ['type' => 'string', 'default' => '[PLACEHOLDER] Near landmark', 'group' => 'business', 'label' => 'Nearby landmark'],
-        'business.directions' => ['type' => 'text', 'default' => '[PLACEHOLDER] Written directions to the workshop.', 'group' => 'business', 'label' => 'Written directions'],
-        'business.parking' => ['type' => 'text', 'default' => '[PLACEHOLDER] Parking / drop-off instructions.', 'group' => 'business', 'label' => 'Parking / drop-off'],
-        'business.hours' => ['type' => 'text', 'default' => "[PLACEHOLDER] Mon–Sat: 8:30 AM – 6:00 PM\nSun: Closed", 'group' => 'business', 'label' => 'Opening hours'],
+        'business.landmark' => ['type' => 'string', 'default' => 'Munasinghe Mahal, near Thambiligasmulla Junction (between Makola, Thambiligasmulla and Kiribathgoda)', 'group' => 'business', 'label' => 'Nearby landmark'],
+        'business.directions' => ['type' => 'text', 'default' => 'We are on Makola Road (Munasinghe Mahal), near Thambiligasmulla Junction, between Makola and Kiribathgoda.', 'group' => 'business', 'label' => 'Written directions'],
+        'business.parking' => ['type' => 'text', 'default' => '', 'group' => 'business', 'label' => 'Parking / drop-off'],
+        'business.hours' => ['type' => 'text', 'default' => 'Monday – Sunday: 8:00 AM – 6:00 PM', 'group' => 'business', 'label' => 'Opening hours'],
         'business.holiday_notice' => ['type' => 'text', 'default' => '', 'group' => 'business', 'label' => 'Holiday notice'],
+        'business.areas_served' => ['type' => 'text', 'default' => 'Makola, Kiribathgoda, Gonawala, Kelaniya, Kadawatha, Ragama, Wattala, Ja-Ela and Colombo suburbs', 'group' => 'business', 'label' => 'Areas served'],
 
         // --- Social ---
-        'social.facebook' => ['type' => 'url', 'default' => '', 'group' => 'social', 'label' => 'Facebook URL'],
-        'social.instagram' => ['type' => 'url', 'default' => '', 'group' => 'social', 'label' => 'Instagram URL'],
+        'social.facebook' => ['type' => 'url', 'default' => 'https://www.facebook.com/sandlautocare/', 'group' => 'social', 'label' => 'Facebook URL'],
+        'social.instagram' => ['type' => 'url', 'default' => 'https://www.instagram.com/sandlautocare/', 'group' => 'social', 'label' => 'Instagram URL'],
 
         // --- SEO defaults ---
-        'seo.default_title' => ['type' => 'string', 'default' => 'S&L Auto Care — Professional Vehicle Care in Makola', 'group' => 'seo', 'label' => 'Default SEO title'],
-        'seo.default_description' => ['type' => 'text', 'default' => 'Detailing, protection and maintenance services with experienced workmanship and attention to detail in Makola, Sri Lanka.', 'group' => 'seo', 'label' => 'Default SEO description'],
+        'seo.default_title' => ['type' => 'string', 'default' => 'S&L Auto Care — Vehicle Detailing & Auto Care in Makola, Kiribathgoda', 'group' => 'seo', 'label' => 'Default SEO title'],
+        'seo.default_description' => ['type' => 'text', 'default' => 'S&L Auto Care offers vehicle detailing, paint protection, oil & lubrication, mechanical, electrical and diagnostic services in Makola, Kiribathgoda, Sri Lanka.', 'group' => 'seo', 'label' => 'Default SEO description'],
 
         // --- Booking rules (Phase 2 mostly; safe defaults) ---
         'booking.ready_requires_role' => ['type' => 'string', 'default' => 'cashier', 'group' => 'booking', 'label' => 'Who may mark ready (cashier|admin) — owner decision'],

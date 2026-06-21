@@ -10,16 +10,18 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Always safe — only inserts missing setting keys (placeholders flagged).
-        $this->call(SettingsSeeder::class);
+        // Always safe & production-ready: settings keys, owner-confirmed business
+        // content, and the real service catalogue (idempotent).
+        $this->call([
+            SettingsSeeder::class,
+            BusinessContentSeeder::class,
+            ServiceSeeder::class,
+        ]);
 
-        // Development-only sample data. NEVER seeds real customer data or a
+        // Development-only sample bookings. NEVER seeds real customer data or a
         // predictable Super Admin (those are created via Artisan commands).
         if (! app()->environment('production')) {
-            $this->call([
-                ServiceSeeder::class,
-                DevBookingSeeder::class,
-            ]);
+            $this->call(DevBookingSeeder::class);
         }
     }
 }
