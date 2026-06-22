@@ -7,6 +7,7 @@ namespace App\Http\Controllers\PublicSite;
 use App\Http\Controllers\Controller;
 use App\Models\GalleryItem;
 use App\Models\Service;
+use App\Models\ServiceCategory;
 use Illuminate\Contracts\View\View;
 
 class HomeController extends Controller
@@ -25,6 +26,8 @@ class HomeController extends Controller
         return view('public.home', [
             'featuredServices' => $featuredServices,
             'galleryPreview' => $galleryPreview,
+            'serviceCount' => Service::query()->active()->count(),
+            'categoryCount' => ServiceCategory::query()->active()->whereHas('services', fn ($q) => $q->active())->count(),
         ]);
     }
 }

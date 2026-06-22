@@ -39,8 +39,8 @@ class SecurityHeaders
             // Map embed (Google Maps) is allowed in a frame; tighten per approved embed.
             "frame-src 'self' https://www.google.com https://maps.google.com",
             "img-src 'self' data: https:",
-            "font-src 'self' data:",
-            "style-src 'self' 'unsafe-inline'",
+            "font-src 'self' data: https://fonts.gstatic.com",
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
             "script-src 'self' 'nonce-{$nonce}'",
             "connect-src 'self'",
             "object-src 'none'",

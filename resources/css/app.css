@@ -6,14 +6,17 @@
 @source "../**/*.js";
 
 /*
- * S&L Auto Care brand tokens (spec §12).
- * Fonts: Montserrat (headings), Inter (body), Oswald (numeric, sparingly).
- * To self-host, drop woff2 files in resources/fonts and add @font-face here.
- * System-font fallbacks ensure the site is never unusable if a font fails.
+ * S&L Auto Care — premium design system (spec §12 brand-locked).
+ * Brand colours and Montserrat/Inter/Oswald are fixed; this layer adds a modern,
+ * premium execution (dark hero, glass, gold gradients, tasteful motion) while
+ * keeping system-font fallbacks so the site is never unusable if a font fails.
  */
 @theme {
     --color-navy: #0d1b3d;
+    --color-navy-700: #13234d;
+    --color-navy-900: #0a142e;
     --color-gold: #d4a017;
+    --color-gold-300: #e7c25a;
     --color-charcoal: #1a1a1a;
     --color-neutral-light: #f7f8fa;
     --color-accent-red: #d62828;
@@ -21,49 +24,126 @@
     --font-heading: 'Montserrat', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
     --font-sans: 'Inter', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
     --font-numeric: 'Oswald', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    --shadow-soft: 0 1px 2px rgb(13 27 61 / 0.04), 0 8px 24px -8px rgb(13 27 61 / 0.12);
+    --shadow-lift: 0 24px 48px -16px rgb(13 27 61 / 0.28);
 }
 
 @layer base {
     [x-cloak] { display: none !important; }
 
+    html { scroll-behavior: smooth; }
+
     body {
         font-family: var(--font-sans);
         color: var(--color-charcoal);
         background-color: var(--color-neutral-light);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
     }
 
     h1, h2, h3, h4, h5, h6 {
         font-family: var(--font-heading);
+        letter-spacing: -0.02em;
     }
 
-    /* Visible focus states for keyboard navigation (WCAG 2.1 AA, spec §13). */
     :focus-visible {
         outline: 3px solid var(--color-gold);
         outline-offset: 2px;
+        border-radius: 4px;
     }
 
     @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
         *, *::before, *::after {
             animation-duration: 0.001ms !important;
             transition-duration: 0.001ms !important;
-            scroll-behavior: auto !important;
         }
+        [data-reveal] { opacity: 1 !important; transform: none !important; }
     }
 }
 
 @layer components {
+    /* --- Buttons --- */
     .btn {
-        @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold transition;
-        min-height: 44px; /* practical touch target */
+        @apply relative inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200;
+        min-height: 46px;
+        cursor: pointer;
     }
-    .btn-primary { background-color: var(--color-gold); color: var(--color-navy); }
-    .btn-primary:hover { filter: brightness(0.95); }
+    .btn-primary {
+        background-image: linear-gradient(135deg, var(--color-gold), var(--color-gold-300));
+        color: var(--color-navy);
+        box-shadow: 0 10px 24px -10px rgb(212 160 23 / 0.7);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgb(212 160 23 / 0.85); }
     .btn-secondary { background-color: var(--color-navy); color: #fff; }
-    .btn-outline { border: 2px solid var(--color-navy); color: var(--color-navy); background: transparent; }
+    .btn-secondary:hover { background-color: var(--color-navy-700); transform: translateY(-2px); }
+    .btn-outline {
+        border: 1.5px solid color-mix(in srgb, var(--color-navy) 25%, transparent);
+        color: var(--color-navy); background: #fff;
+    }
+    .btn-outline:hover { border-color: var(--color-gold); color: var(--color-navy); transform: translateY(-2px); }
+    .btn-ghost-light {
+        border: 1.5px solid rgb(255 255 255 / 0.3); color: #fff; background: rgb(255 255 255 / 0.04);
+        backdrop-filter: blur(6px);
+    }
+    .btn-ghost-light:hover { border-color: var(--color-gold); background: rgb(255 255 255 / 0.1); transform: translateY(-2px); }
 
+    /* --- Surfaces --- */
+    .card {
+        @apply rounded-2xl bg-white border border-black/5;
+        box-shadow: var(--shadow-soft);
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); border-color: color-mix(in srgb, var(--color-gold) 40%, transparent); }
+
+    .glass-dark {
+        background: rgb(255 255 255 / 0.06);
+        border: 1px solid rgb(255 255 255 / 0.12);
+        backdrop-filter: blur(12px);
+    }
+
+    /* --- Typography accents --- */
+    .text-gradient-gold {
+        background-image: linear-gradient(120deg, var(--color-gold-300), var(--color-gold));
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .eyebrow {
+        @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em];
+        color: var(--color-gold);
+    }
+
+    /* --- Textures --- */
+    .bg-hero {
+        background-color: var(--color-navy-900);
+        background-image:
+            radial-gradient(60% 50% at 80% 0%, rgb(212 160 23 / 0.18), transparent 60%),
+            radial-gradient(50% 50% at 0% 100%, rgb(19 35 77 / 0.9), transparent 60%);
+    }
+    .bg-grid {
+        background-image:
+            linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+        background-size: 44px 44px;
+        mask-image: radial-gradient(70% 70% at 50% 30%, #000 40%, transparent 100%);
+    }
+
+    /* --- Nav underline --- */
+    .nav-link { @apply relative text-sm font-semibold transition-colors; }
+    .nav-link::after {
+        content: ''; position: absolute; left: 0; right: 100%; bottom: -4px; height: 2px;
+        background: var(--color-gold); transition: right 0.25s ease;
+    }
+    .nav-link:hover::after, .nav-link[aria-current="page"]::after { right: 0; }
+
+    /* --- Skip link --- */
     .skip-link { @apply sr-only; }
     .skip-link:focus {
-        @apply not-sr-only fixed left-4 top-4 z-50 rounded px-4 py-2 shadow;
+        @apply not-sr-only fixed left-4 top-4 z-50 rounded-full px-4 py-2 shadow;
         background: #fff; color: var(--color-navy);
     }
+
+    /* --- Reveal on scroll (progressive enhancement) --- */
+    [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    [data-reveal].is-visible { opacity: 1; transform: none; }
 }

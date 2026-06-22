@@ -1,52 +1,61 @@
 @extends('layouts.public')
 
 @section('content')
-<div class="mx-auto max-w-3xl px-4 py-12">
-    <h1 class="text-3xl md:text-4xl font-bold text-navy">About {{ $settings->get('business.name') }}</h1>
-    <p class="mt-2 text-gold font-semibold">{{ $settings->get('business.tagline') }}</p>
-
-    <div class="mt-6 space-y-4 text-charcoal/80">
-        <p>
-            {{ $settings->get('business.name') }} is an established automotive detailing and vehicle-care
-            centre in Makola, near Kiribathgoda, Sri Lanka. The business originally operated as
-            <strong>S&amp;L Importers</strong>, specialising in automotive spare parts and lubricants, and
-            has since grown into a full-service auto-care and detailing centre.
-        </p>
-        <p>
-            Today we offer washing and detailing, paint protection, oil and lubrication, mechanical,
-            electrical, electronic and diagnostic services — backed by experienced workmanship and
-            attention to detail. We serve general car and SUV owners while remaining credible to premium
-            vehicle owners.
-        </p>
-        <p>
-            As an authorised genuine oil and spare-parts dealer, we also supply engine oils, filters,
-            lubricants, vehicle consumables and genuine spare parts.
-        </p>
+<section class="relative bg-hero text-white overflow-hidden">
+    <div class="absolute inset-0 bg-grid" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-5xl px-4 pt-16 pb-20">
+        <nav aria-label="Breadcrumb" class="text-sm text-white/50">
+            <a class="hover:text-gold" href="{{ route('home') }}">Home</a> <span aria-hidden="true">/</span> <span class="text-white/80">About</span>
+        </nav>
+        <p class="eyebrow mt-4"><x-icon name="shield-check" class="w-4 h-4"/> {{ $settings->get('business.tagline') }}</p>
+        <h1 class="mt-3 text-4xl md:text-5xl font-extrabold">About <span class="text-gradient-gold">{{ $settings->get('business.name') }}</span></h1>
     </div>
+</section>
 
-    <div class="mt-8 grid gap-4 sm:grid-cols-2">
-        <div class="bg-white border rounded-lg p-6">
-            <h2 class="text-lg font-semibold text-navy">What we do</h2>
-            <ul class="mt-3 text-sm text-charcoal/80 space-y-1 list-disc list-inside">
-                <li>Vehicle detailing — interior &amp; exterior</li>
-                <li>Paint protection &amp; waxing</li>
-                <li>Oil &amp; lubrication services</li>
-                <li>Mechanical, electrical &amp; electronic repairs</li>
-                <li>EFI tuning, diagnostics &amp; vehicle scanning</li>
-                <li>Accident repairs &amp; auto painting</li>
-                <li>Genuine spare parts &amp; lubricants</li>
-            </ul>
+<div class="mx-auto max-w-5xl px-4 py-14">
+    <div class="grid gap-10 lg:grid-cols-3">
+        <div class="lg:col-span-2 space-y-4 text-charcoal/80 leading-relaxed">
+            <p>
+                {{ $settings->get('business.name') }} is an established automotive detailing and vehicle-care
+                centre in Makola, near Kiribathgoda, Sri Lanka. The business originally operated as
+                <strong>S&amp;L Importers</strong>, specialising in automotive spare parts and lubricants, and
+                has since grown into a full-service auto-care and detailing centre.
+            </p>
+            <p>
+                Today we offer washing and detailing, paint protection, oil and lubrication, mechanical,
+                electrical, electronic and diagnostic services — backed by experienced workmanship and
+                attention to detail. We serve general car and SUV owners while remaining credible to premium
+                vehicle owners.
+            </p>
+            <p>
+                As an authorised genuine oil and spare-parts dealer, we also supply engine oils, filters,
+                lubricants, vehicle consumables and genuine spare parts.
+            </p>
         </div>
-        <div class="bg-white border rounded-lg p-6">
-            <h2 class="text-lg font-semibold text-navy">Areas we serve</h2>
+
+        <div class="card p-6">
+            <h2 class="text-sm font-semibold uppercase tracking-[0.18em] text-gold">Areas we serve</h2>
             <p class="mt-3 text-sm text-charcoal/80">{{ $settings->get('business.areas_served') }}</p>
+            <a href="{{ route('contact') }}" class="btn btn-secondary w-full mt-5"><x-icon name="navigation" class="w-5 h-5"/> Contact &amp; Directions</a>
         </div>
     </div>
 
-    <div class="mt-8 bg-white border rounded-lg p-6">
-        <h2 class="text-lg font-semibold text-navy">Visit our workshop</h2>
-        <address class="mt-2 not-italic text-charcoal/80">{!! nl2br(e($settings->get('business.address'))) !!}</address>
-        <a href="{{ route('contact') }}" class="btn btn-secondary mt-4">Contact &amp; Directions</a>
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        @php
+            $caps = [
+                ['droplet', 'Detailing', 'Interior & exterior'],
+                ['shield-check', 'Protection', 'Paint sealant & waxing'],
+                ['wrench', 'Repairs', 'Mechanical & accident'],
+                ['bolt', 'Diagnostics', 'EFI tuning & scanning'],
+            ];
+        @endphp
+        @foreach($caps as $i => $c)
+            <div class="card p-6" data-reveal data-reveal-delay="{{ $i * 60 }}">
+                <span class="inline-flex w-11 h-11 items-center justify-center rounded-xl bg-navy/5 text-navy"><x-icon :name="$c[0]" class="w-6 h-6"/></span>
+                <h3 class="mt-4 font-semibold text-navy">{{ $c[1] }}</h3>
+                <p class="mt-1 text-sm text-charcoal/70">{{ $c[2] }}</p>
+            </div>
+        @endforeach
     </div>
 </div>
 @endsection
