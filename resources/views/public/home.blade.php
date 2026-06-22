@@ -31,7 +31,7 @@
         ['key' => 'toyota',     'label' => 'Toyota Aqua',  'img' => 'images/hero_section/hero_toyota.png'],
     ];
     $heroStats = [
-        ['icon' => 'car',          'n' => '1500+',  'l' => 'Vehicles Serviced'],
+        ['icon' => 'car',          'n' => '13,879+',  'l' => 'Vehicles Serviced'],
         ['icon' => 'check-circle', 'n' => '7 Days', 'l' => 'A Week Available'],
         ['icon' => 'clock',        'n' => '8AM–6PM','l' => 'Opening Hours'],
         ['icon' => 'shield-check', 'n' => 'Premium','l' => 'Care Promise'],
@@ -133,13 +133,13 @@
 </section>
 
 {{-- ============ CAPABILITIES STRIP ============ --}}
-<section class="border-y border-white/10 bg-surface">
+<!-- <section class="border-y border-white/10 bg-surface">
     <div class="mx-auto max-w-7xl px-4 py-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-semibold text-cream/70">
         @foreach(['Vehicle Detailing','Paint Protection','Oil & Lubrication','Mechanical Repairs','EFI Tuning & Diagnostics','Genuine Parts'] as $cap)
             <span class="inline-flex items-center gap-2"><x-icon name="check-circle" class="w-4 h-4 text-gold"/> {{ $cap }}</span>
         @endforeach
     </div>
-</section>
+</section> -->
 
 {{-- ============ FEATURED SERVICES (BENTO) ============ --}}
 <section class="mx-auto max-w-7xl px-4 py-20">
