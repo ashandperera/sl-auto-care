@@ -39,7 +39,15 @@ class BookingController extends Controller
 
     public function store(StoreBookingRequest $request, BookingService $bookings, BookingAlertNotifier $notifier): RedirectResponse
     {
-        $booking = $bookings->createFromPublic($request->validated());
+        $data = $request->validated();
+
+        // Link the booking to a signed-in customer so it shows in their portal.
+        $user = $request->user();
+        if ($user !== null && ! $user->isStaff()) {
+            $data['user_id'] = $user->id;
+        }
+
+        $booking = $bookings->createFromPublic($data);
 
         // After commit: notify staff. Mail failure does NOT lose the booking.
         $notifier->send($booking);

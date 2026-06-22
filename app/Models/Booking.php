@@ -10,6 +10,7 @@ use App\Support\PhoneNumber;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -19,12 +20,13 @@ class Booking extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'reference', 'source',
+        'reference', 'source', 'user_id',
         'customer_name', 'customer_phone_display', 'customer_phone_normalised',
         'customer_email', 'customer_email_normalised',
         'vehicle_registration_display', 'vehicle_registration_normalised',
         'vehicle_type', 'vehicle_make', 'vehicle_model',
-        'preferred_date', 'preferred_time_label', 'notes', 'status',
+        'preferred_date', 'preferred_time_label', 'scheduled_for', 'notes', 'status',
+        'assigned_to', 'cancellation_reason', 'status_changed_at',
         'privacy_consent', 'privacy_consent_at', 'marketing_consent', 'marketing_consent_at',
         'consent_version', 'internal_note', 'contacted_at', 'archived_at', 'idempotency_key',
     ];
@@ -33,6 +35,8 @@ class Booking extends Model
         'source' => BookingSource::class,
         'status' => BookingStatus::class,
         'preferred_date' => 'date',
+        'scheduled_for' => 'datetime',
+        'status_changed_at' => 'datetime',
         'privacy_consent' => 'boolean',
         'marketing_consent' => 'boolean',
         'privacy_consent_at' => 'datetime',
@@ -49,6 +53,38 @@ class Booking extends Model
     public function mailLogs(): HasMany
     {
         return $this->hasMany(MailLog::class);
+    }
+
+    public function statusTransitions(): HasMany
+    {
+        return $this->hasMany(BookingStatusTransition::class);
+    }
+
+    public function assignedStaff(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'assigned_to');
+    }
+
+    public function customer(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    /**
+     * Bookings belonging to a customer: directly linked, or matched on the
+     * normalised contact details for historical/guest bookings.
+     */
+    public function scopeForCustomer(Builder $query, User $user): Builder
+    {
+        return $query->where(function (Builder $q) use ($user) {
+            $q->where('user_id', $user->id);
+            if ($user->email !== null) {
+                $q->orWhere('customer_email_normalised', mb_strtolower($user->email));
+            }
+            if ($user->phone_normalised !== null) {
+                $q->orWhere('customer_phone_normalised', $user->phone_normalised);
+            }
+        });
     }
 
     public function getRouteKeyName(): string

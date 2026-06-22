@@ -115,5 +115,18 @@ limiters, audit logging for sensitive actions, least-privilege DB user (spec §6
 
 ---
 
+## D-013 — Invoice PDF generation: barryvdh/laravel-dompdf
+**Date:** 2026-06-22 · **Status:** Accepted (owner-approved)
+
+Phase 2 invoices are auto-generated as PDFs in-app (owner decision). `dompdf` is a
+pure-PHP HTML→PDF renderer with no system binaries (unlike wkhtmltopdf), so it runs
+on Core++ shared hosting without extra server packages. Wrapped behind the
+`InvoicePdfRenderer` interface (per D-009) with `Dompdf` and `Fake` implementations
+so tests never shell out or render real PDFs. Generated files are written to private
+storage and served only through authorised, policy-checked download routes (D-012).
+
+---
+
 ## Third-party packages added beyond the Laravel 12 skeleton
-*(none yet — list each with justification per spec §7 as they are added)*
+- **barryvdh/laravel-dompdf** — server-side invoice PDF rendering (D-013). Pure PHP,
+  no system binaries; suitable for Core++ shared hosting.

@@ -57,5 +57,22 @@
             </div>
         @endforeach
     </div>
+
+    @if($reviews->isNotEmpty())
+        <div class="mt-16">
+            <h2 class="text-2xl font-extrabold text-navy">What our customers say</h2>
+            <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach($reviews as $review)
+                    <figure class="card p-6" data-reveal>
+                        <div class="text-gold" aria-label="{{ $review->rating }} out of 5">
+                            {{ str_repeat('★', $review->rating) }}<span class="text-charcoal/20">{{ str_repeat('★', 5 - $review->rating) }}</span>
+                        </div>
+                        <blockquote class="mt-3 text-sm text-charcoal/80">{{ $review->body }}</blockquote>
+                        <figcaption class="mt-3 text-sm font-semibold text-navy">— {{ $review->author_name }}</figcaption>
+                    </figure>
+                @endforeach
+            </div>
+        </div>
+    @endif
 </div>
 @endsection

@@ -60,6 +60,7 @@ class BookingService
             $booking = Booking::create([
                 'reference' => $this->references->nextBookingReference(),
                 'source' => BookingSource::PublicWeb,
+                'user_id' => $data['user_id'] ?? null,
                 'customer_name' => trim((string) $data['customer_name']),
                 'customer_phone_display' => $phoneDisplay,
                 'customer_phone_normalised' => PhoneNumber::normalise($phoneDisplay),

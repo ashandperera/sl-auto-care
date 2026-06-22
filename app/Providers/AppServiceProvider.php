@@ -4,9 +4,17 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Events\BookingStatusChanged;
+use App\Listeners\SendBookingReadyNotification;
+use App\Services\Invoice\DompdfInvoiceRenderer;
+use App\Services\Invoice\FakeInvoicePdfRenderer;
+use App\Services\Invoice\InvoicePdfRenderer;
+use App\Services\Otp\EmailOtpSender;
+use App\Services\Otp\OtpSender;
 use App\Services\Settings\SettingService;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
@@ -17,6 +25,23 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton(SettingService::class);
+
+        // Invoice PDF rendering behind an interface (D-009/D-013): the real
+        // Dompdf renderer in normal runs, a deterministic Fake under tests so the
+        // suite never invokes the HTML→PDF engine.
+        $this->app->bind(
+            InvoicePdfRenderer::class,
+            fn ($app) => $app->environment('testing')
+                ? new FakeInvoicePdfRenderer
+                : new DompdfInvoiceRenderer,
+        );
+
+        // OTP delivery channel. Email now (owner decision); a WhatsApp sender
+        // slots in behind the same interface once the WhatsApp client lands.
+        $this->app->bind(
+            OtpSender::class,
+            EmailOtpSender::class,
+        );
     }
 
     public function boot(): void
@@ -28,6 +53,11 @@ class AppServiceProvider extends ServiceProvider
 
         // Make business settings available to every view as $settings (lazy DB access).
         View::share('settings', $this->app->make(SettingService::class));
+
+        Event::listen(
+            BookingStatusChanged::class,
+            SendBookingReadyNotification::class,
+        );
 
         $this->registerRateLimiters();
     }

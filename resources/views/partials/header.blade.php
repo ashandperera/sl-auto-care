@@ -6,9 +6,12 @@
         ['route' => 'home', 'label' => 'Home'],
         ['route' => 'services.index', 'label' => 'Services'],
         ['route' => 'gallery', 'label' => 'Gallery'],
-        ['route' => 'about', 'label' => 'About'],
-        ['route' => 'contact', 'label' => 'Contact'],
     ];
+    if (config('features.content_management')) {
+        $nav[] = ['route' => 'news.index', 'label' => 'News'];
+    }
+    $nav[] = ['route' => 'about', 'label' => 'About'];
+    $nav[] = ['route' => 'contact', 'label' => 'Contact'];
 @endphp
 
 <header data-site-header

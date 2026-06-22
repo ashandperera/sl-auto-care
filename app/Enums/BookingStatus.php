@@ -53,6 +53,21 @@ enum BookingStatus: string
         return in_array($target, $this->allowedNext(), true);
     }
 
+    /** Tailwind utility classes for a status badge (board + cashier views). */
+    public function badgeClasses(): string
+    {
+        return match ($this) {
+            self::Requested => 'bg-amber-100 text-amber-800',
+            self::Approved => 'bg-blue-100 text-blue-800',
+            self::CustomerArrived => 'bg-indigo-100 text-indigo-800',
+            self::InProgress => 'bg-purple-100 text-purple-800',
+            self::CompletedReady => 'bg-emerald-100 text-emerald-800',
+            self::CollectedClosed => 'bg-green-100 text-green-800',
+            self::Cancelled => 'bg-red-100 text-red-700',
+            self::NoShow => 'bg-gray-200 text-gray-700',
+        };
+    }
+
     /** Statuses counted as completed service for statistics (spec §15.4 of PDF). */
     public function isCompletedService(): bool
     {

@@ -15,9 +15,24 @@ class ReferenceGenerator
 {
     public function nextBookingReference(?int $year = null): string
     {
-        $year ??= (int) Carbon::now(config('business.timezone'))->year;
-        $scope = "booking:{$year}";
         $prefix = (string) config('business.reference_prefix', 'SL');
+
+        return $this->next('booking', $prefix, $year);
+    }
+
+    /**
+     * Concurrency-safe invoice number: INV-YYYY-NNNNNN. Must be called inside a
+     * database transaction so the row lock holds (same guarantee as bookings).
+     */
+    public function nextInvoiceNumber(?int $year = null): string
+    {
+        return $this->next('invoice', 'INV', $year);
+    }
+
+    private function next(string $entity, string $prefix, ?int $year): string
+    {
+        $year ??= (int) Carbon::now(config('business.timezone'))->year;
+        $scope = "{$entity}:{$year}";
 
         // Atomic upsert + lock. Works on MariaDB/MySQL.
         DB::table('reference_counters')->insertOrIgnore([

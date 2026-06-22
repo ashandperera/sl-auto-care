@@ -6,6 +6,7 @@ use App\Http\Controllers\PublicSite\BookingController;
 use App\Http\Controllers\PublicSite\ContactController;
 use App\Http\Controllers\PublicSite\GalleryController;
 use App\Http\Controllers\PublicSite\HomeController;
+use App\Http\Controllers\PublicSite\NewsController;
 use App\Http\Controllers\PublicSite\PageController;
 use App\Http\Controllers\PublicSite\ServiceController;
 use App\Http\Controllers\PublicSite\SitemapController;
@@ -34,6 +35,12 @@ Route::post('/book', [BookingController::class, 'store'])
     ->middleware('throttle:booking-submit')
     ->name('booking.store');
 Route::get('/book/success/{reference}', [BookingController::class, 'success'])->name('booking.success');
+
+// News / blog (Phase 2, content-management flag)
+Route::middleware('feature:content_management')->group(function () {
+    Route::get('/news', [NewsController::class, 'index'])->name('news.index');
+    Route::get('/news/{post:slug}', [NewsController::class, 'show'])->name('news.show');
+});
 
 // SEO
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');

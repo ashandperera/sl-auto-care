@@ -55,4 +55,9 @@ class BookingFactory extends Factory
     {
         return $this->state(fn () => ['contacted_at' => now()]);
     }
+
+    public function status(BookingStatus $status): static
+    {
+        return $this->state(fn () => ['status' => $status]);
+    }
 }
