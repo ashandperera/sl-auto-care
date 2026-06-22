@@ -6,7 +6,7 @@
     $ig = $settings->get('social.instagram');
 @endphp
 
-<footer class="relative mt-20 bg-navy-900 text-white overflow-hidden">
+<footer class="relative mt-20 bg-ink text-white overflow-hidden">
     <div class="absolute inset-0 bg-grid opacity-60" aria-hidden="true"></div>
 
     {{-- CTA band --}}

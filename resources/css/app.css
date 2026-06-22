@@ -12,21 +12,33 @@
  * keeping system-font fallbacks so the site is never unusable if a font fails.
  */
 @theme {
-    --color-navy: #0d1b3d;
-    --color-navy-700: #13234d;
-    --color-navy-900: #0a142e;
-    --color-gold: #d4a017;
-    --color-gold-300: #e7c25a;
-    --color-charcoal: #1a1a1a;
-    --color-neutral-light: #f7f8fa;
-    --color-accent-red: #d62828;
+    /* Dark/gold theme matched to the hero reference imagery.
+       The public site is dark throughout: warm near-black surfaces, champagne
+       gold accents, cream text. (Staff/account panels keep their own theme.) */
+    --color-ink: #0a0a0b;        /* page background (deepest) */
+    --color-surface: #16140f;    /* cards / panels (warm dark) */
+    --color-surface-2: #211d15;  /* raised / highlight surfaces */
+    --color-cream: #f3f0ea;      /* primary light text */
+
+    /* Legacy navy tokens repointed to dark surfaces so existing bg-navy* utilities
+       still render as dark panels in the flipped theme. */
+    --color-navy: #16140f;
+    --color-navy-700: #211d15;
+    --color-navy-900: #0a0a0b;
+
+    --color-gold: #c9a24a;       /* reference gold */
+    --color-gold-300: #e6c87b;   /* light champagne (gradients / hover) */
+    --color-charcoal: #e7e3da;   /* now LIGHT — used as muted body text on dark */
+    --color-neutral-light: #0a0a0b; /* page bg now dark (kept name for compatibility) */
+    --color-accent-red: #e0564c;
 
     --font-heading: 'Montserrat', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
     --font-sans: 'Inter', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
     --font-numeric: 'Oswald', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
 
-    --shadow-soft: 0 1px 2px rgb(13 27 61 / 0.04), 0 8px 24px -8px rgb(13 27 61 / 0.12);
-    --shadow-lift: 0 24px 48px -16px rgb(13 27 61 / 0.28);
+    --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 28px -10px rgb(0 0 0 / 0.6);
+    --shadow-lift: 0 28px 56px -18px rgb(0 0 0 / 0.8);
 }
 
 @layer base {
@@ -76,13 +88,13 @@
         box-shadow: 0 10px 24px -10px rgb(212 160 23 / 0.7);
     }
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgb(212 160 23 / 0.85); }
-    .btn-secondary { background-color: var(--color-navy); color: #fff; }
-    .btn-secondary:hover { background-color: var(--color-navy-700); transform: translateY(-2px); }
+    .btn-secondary { background-color: var(--color-surface-2); color: var(--color-cream); border: 1px solid rgb(255 255 255 / 0.10); }
+    .btn-secondary:hover { background-color: #2a2519; border-color: rgb(201 162 74 / 0.5); transform: translateY(-2px); }
     .btn-outline {
-        border: 1.5px solid color-mix(in srgb, var(--color-navy) 25%, transparent);
-        color: var(--color-navy); background: #fff;
+        border: 1.5px solid rgb(255 255 255 / 0.18);
+        color: var(--color-cream); background: rgb(255 255 255 / 0.03);
     }
-    .btn-outline:hover { border-color: var(--color-gold); color: var(--color-navy); transform: translateY(-2px); }
+    .btn-outline:hover { border-color: var(--color-gold); color: var(--color-gold-300); transform: translateY(-2px); }
     .btn-ghost-light {
         border: 1.5px solid rgb(255 255 255 / 0.3); color: #fff; background: rgb(255 255 255 / 0.04);
         backdrop-filter: blur(6px);
@@ -91,11 +103,13 @@
 
     /* --- Surfaces --- */
     .card {
-        @apply rounded-2xl bg-white border border-black/5;
+        @apply rounded-2xl;
+        background: var(--color-surface);
+        border: 1px solid rgb(255 255 255 / 0.08);
         box-shadow: var(--shadow-soft);
         transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
-    .card-hover:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); border-color: color-mix(in srgb, var(--color-gold) 40%, transparent); }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); border-color: color-mix(in srgb, var(--color-gold) 50%, transparent); }
 
     .glass-dark {
         background: rgb(255 255 255 / 0.06);
@@ -115,10 +129,10 @@
 
     /* --- Textures --- */
     .bg-hero {
-        background-color: var(--color-navy-900);
+        background-color: var(--color-ink);
         background-image:
-            radial-gradient(60% 50% at 80% 0%, rgb(212 160 23 / 0.18), transparent 60%),
-            radial-gradient(50% 50% at 0% 100%, rgb(19 35 77 / 0.9), transparent 60%);
+            radial-gradient(60% 50% at 80% 0%, rgb(201 162 74 / 0.18), transparent 60%),
+            radial-gradient(50% 50% at 0% 100%, rgb(33 29 21 / 0.95), transparent 60%);
     }
     .bg-grid {
         background-image:
@@ -140,10 +154,81 @@
     .skip-link { @apply sr-only; }
     .skip-link:focus {
         @apply not-sr-only fixed left-4 top-4 z-50 rounded-full px-4 py-2 shadow;
-        background: #fff; color: var(--color-navy);
+        background: var(--color-gold); color: #0a0a0b;
     }
 
     /* --- Reveal on scroll (progressive enhancement) --- */
     [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
     [data-reveal].is-visible { opacity: 1; transform: none; }
+
+    /* --- Dark form controls (public site only; :where keeps specificity low so
+       utility border-colors like border-gray-300 / error states still win) --- */
+    .site-public :where(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]), select, textarea) {
+        background-color: rgb(255 255 255 / 0.04);
+        border-width: 1px;
+        border-style: solid;
+        border-color: rgb(255 255 255 / 0.15);
+        color: var(--color-cream);
+    }
+    .site-public :where(input, select, textarea)::placeholder { color: rgb(255 255 255 / 0.40); }
+    .site-public select option { color: #111; } /* native dropdown list stays readable */
+    .site-public input[type="checkbox"], .site-public input[type="radio"] {
+        border-color: rgb(255 255 255 / 0.3); background-color: rgb(255 255 255 / 0.06);
+    }
+    .site-public input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.8); }
+
+    /* ===================================================================== */
+    /* HERO (premium dark/gold showcase — morphing imagery as the backdrop)  */
+    /* ===================================================================== */
+
+    .hero-headline {
+        font-family: var(--font-display);
+        letter-spacing: -0.015em;
+        line-height: 1.02;
+        font-weight: 600;
+    }
+
+    /* Thin gold rule used under the headline */
+    .hero-rule {
+        height: 3px; width: 84px; border-radius: 9999px;
+        background-image: linear-gradient(90deg, var(--color-gold-300), var(--color-gold) 60%, transparent);
+    }
+
+    /* Floating stats card over the imagery */
+    .hero-stats {
+        background: rgb(10 10 11 / 0.55);
+        border: 1px solid rgb(255 255 255 / 0.10);
+        backdrop-filter: blur(14px);
+        box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.8);
+    }
+
+    /* Carousel dots (bottom-right of the hero) */
+    .hero-dot {
+        height: 0.6rem; width: 0.6rem; border-radius: 9999px;
+        background: rgb(255 255 255 / 0.30);
+        transition: width 0.3s ease, background-color 0.3s ease;
+        cursor: pointer;
+    }
+    .hero-dot:hover { background: rgb(255 255 255 / 0.55); }
+    .hero-dot[aria-current="true"] {
+        width: 1.75rem;
+        background: linear-gradient(90deg, var(--color-gold-300), var(--color-gold));
+    }
+
+    /* Bottom capability strip items */
+    .hero-cap {
+        @apply flex items-center gap-3;
+        color: rgb(255 255 255 / 0.78);
+    }
+    .hero-cap .hero-cap-ico {
+        @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-gold;
+        border: 1px solid rgb(212 160 23 / 0.35);
+        background: rgb(212 160 23 / 0.06);
+    }
+
+    /* Gooey image-morph stage: two stacked layers cross-dissolved with a blur
+       ramp by the heroMorph Alpine component. Opacity/filter are driven inline
+       in JS; these defaults just avoid a flash before Alpine boots. */
+    .hero-morph img[data-hero-img] { opacity: 0; transition: none; }
+    .hero-morph img[data-hero-img="1"] { opacity: 1; }
 }

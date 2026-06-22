@@ -29,20 +29,20 @@
 <div class="mx-auto max-w-5xl px-4 py-12 grid gap-10 lg:grid-cols-3">
     <div class="lg:col-span-2">
         @if($service->short_description)
-            <p class="text-lg text-charcoal/80">{{ $service->short_description }}</p>
+            <p class="text-lg text-cream/80">{{ $service->short_description }}</p>
         @endif
         @if($service->full_description)
-            <div class="mt-6 text-charcoal/80 leading-relaxed whitespace-pre-line">{{ $service->full_description }}</div>
+            <div class="mt-6 text-cream/80 leading-relaxed whitespace-pre-line">{{ $service->full_description }}</div>
         @endif
 
         @if($related->isNotEmpty())
             <section class="mt-12">
-                <h2 class="text-xl font-bold text-navy">Related services</h2>
+                <h2 class="text-xl font-bold text-cream">Related services</h2>
                 <ul class="mt-4 grid gap-4 sm:grid-cols-3">
                     @foreach($related as $r)
                         <li class="card card-hover p-4">
-                            <a class="font-semibold text-navy hover:text-gold transition" href="{{ route('services.show', $r) }}">{{ $r->name }}</a>
-                            <p class="mt-1 text-sm text-charcoal/60">{{ $r->priceLabel() }}</p>
+                            <a class="font-semibold text-cream hover:text-gold transition" href="{{ route('services.show', $r) }}">{{ $r->name }}</a>
+                            <p class="mt-1 text-sm text-cream/60">{{ $r->priceLabel() }}</p>
                         </li>
                     @endforeach
                 </ul>
@@ -53,8 +53,8 @@
     {{-- Sticky booking aside --}}
     <aside class="lg:col-span-1">
         <div class="card p-6 lg:sticky lg:top-24">
-            <h2 class="text-lg font-semibold text-navy">Book this service</h2>
-            <ul class="mt-4 space-y-2 text-sm text-charcoal/70">
+            <h2 class="text-lg font-semibold text-cream">Book this service</h2>
+            <ul class="mt-4 space-y-2 text-sm text-cream/70">
                 <li class="flex items-center gap-2"><x-icon name="check-circle" class="w-4 h-4 text-gold"/> Request your preferred time</li>
                 <li class="flex items-center gap-2"><x-icon name="check-circle" class="w-4 h-4 text-gold"/> We confirm by phone</li>
                 @if($service->estimated_duration_minutes)

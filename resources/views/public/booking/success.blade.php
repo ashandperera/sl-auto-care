@@ -10,23 +10,23 @@
     <span class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gold/15 text-gold ring-8 ring-gold/5">
         <x-icon name="check-circle" class="w-10 h-10"/>
     </span>
-    <h1 class="mt-6 text-3xl md:text-4xl font-extrabold text-navy">Booking received</h1>
-    <p class="mt-2 text-charcoal/70">Thank you. Your request has been submitted.</p>
+    <h1 class="mt-6 text-3xl md:text-4xl font-extrabold text-cream">Booking received</h1>
+    <p class="mt-2 text-cream/70">Thank you. Your request has been submitted.</p>
 
     <div class="mt-8 card p-6 sm:p-8 text-left">
-        <p class="text-sm text-charcoal/60">Booking reference</p>
+        <p class="text-sm text-cream/60">Booking reference</p>
         <p class="font-numeric text-3xl font-bold text-gradient-gold">{{ $booking->reference }}</p>
 
-        <dl class="mt-5 space-y-2.5 text-sm border-t border-black/5 pt-5">
-            <div class="flex justify-between gap-4"><dt class="text-charcoal/60">Services</dt>
-                <dd class="text-right font-medium text-navy">{{ $booking->items->pluck('name_snapshot')->implode(', ') }}</dd></div>
-            <div class="flex justify-between gap-4"><dt class="text-charcoal/60">Vehicle</dt>
+        <dl class="mt-5 space-y-2.5 text-sm border-t border-white/10 pt-5">
+            <div class="flex justify-between gap-4"><dt class="text-cream/60">Services</dt>
+                <dd class="text-right font-medium text-cream">{{ $booking->items->pluck('name_snapshot')->implode(', ') }}</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-cream/60">Vehicle</dt>
                 <dd class="text-right">{{ trim(($booking->vehicle_make ?? '').' '.($booking->vehicle_model ?? '')) }} / {{ ucfirst($booking->vehicle_type) }}</dd></div>
-            <div class="flex justify-between gap-4"><dt class="text-charcoal/60">Requested</dt>
+            <div class="flex justify-between gap-4"><dt class="text-cream/60">Requested</dt>
                 <dd class="text-right">{{ $booking->preferred_date?->format('j M Y') }} at {{ $booking->preferred_time_label }}</dd></div>
         </dl>
 
-        <p class="mt-5 rounded-xl bg-neutral-light border-l-4 border-gold p-3 text-sm text-charcoal/80">
+        <p class="mt-5 rounded-xl bg-ink border-l-4 border-gold p-3 text-sm text-cream/80">
             {{ $settings->get('booking.terms_notice') }}
         </p>
     </div>

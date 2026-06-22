@@ -31,7 +31,7 @@
         </div>
 
         <fieldset class="card p-6 space-y-4">
-            <legend class="px-1 inline-flex items-center gap-2 font-semibold text-navy"><x-icon name="phone" class="w-5 h-5 text-gold"/> Your details</legend>
+            <legend class="px-1 inline-flex items-center gap-2 font-semibold text-cream"><x-icon name="phone" class="w-5 h-5 text-gold"/> Your details</legend>
             <div>
                 <label for="customer_name" class="block text-sm font-medium">Full name <span class="text-accent-red">*</span></label>
                 <input id="customer_name" name="customer_name" type="text" required value="{{ old('customer_name') }}"
@@ -46,7 +46,7 @@
                     @error('customer_phone')<p class="mt-1 text-sm text-accent-red">{{ $message }}</p>@enderror
                 </div>
                 <div>
-                    <label for="customer_email" class="block text-sm font-medium">Email <span class="text-charcoal/50">(recommended)</span></label>
+                    <label for="customer_email" class="block text-sm font-medium">Email <span class="text-cream/50">(recommended)</span></label>
                     <input id="customer_email" name="customer_email" type="email" value="{{ old('customer_email') }}"
                            class="mt-1 w-full rounded-xl border-gray-300 focus:border-gold focus:ring-gold @error('customer_email') border-accent-red @enderror">
                     @error('customer_email')<p class="mt-1 text-sm text-accent-red">{{ $message }}</p>@enderror
@@ -55,7 +55,7 @@
         </fieldset>
 
         <fieldset class="card p-6 space-y-4">
-            <legend class="px-1 inline-flex items-center gap-2 font-semibold text-navy"><x-icon name="car" class="w-5 h-5 text-gold"/> Vehicle</legend>
+            <legend class="px-1 inline-flex items-center gap-2 font-semibold text-cream"><x-icon name="car" class="w-5 h-5 text-gold"/> Vehicle</legend>
             <div class="grid sm:grid-cols-2 gap-4">
                 <div>
                     <label for="vehicle_type" class="block text-sm font-medium">Vehicle type <span class="text-accent-red">*</span></label>
@@ -68,7 +68,7 @@
                     @error('vehicle_type')<p class="mt-1 text-sm text-accent-red">{{ $message }}</p>@enderror
                 </div>
                 <div>
-                    <label for="vehicle_registration" class="block text-sm font-medium">Registration <span class="text-charcoal/50">(optional)</span></label>
+                    <label for="vehicle_registration" class="block text-sm font-medium">Registration <span class="text-cream/50">(optional)</span></label>
                     <input id="vehicle_registration" name="vehicle_registration" type="text" value="{{ old('vehicle_registration') }}"
                            class="mt-1 w-full rounded-xl border-gray-300 focus:border-gold focus:ring-gold">
                 </div>
@@ -88,31 +88,31 @@
         </fieldset>
 
         <fieldset class="card p-6 space-y-4">
-            <legend class="px-1 inline-flex items-center gap-2 font-semibold text-navy"><x-icon name="sparkles" class="w-5 h-5 text-gold"/> Services <span class="text-accent-red">*</span></legend>
+            <legend class="px-1 inline-flex items-center gap-2 font-semibold text-cream"><x-icon name="sparkles" class="w-5 h-5 text-gold"/> Services <span class="text-accent-red">*</span></legend>
             @error('services')<p class="text-sm text-accent-red">{{ $message }}</p>@enderror
             @forelse($categories as $category)
                 <div>
-                    <p class="text-sm font-semibold text-charcoal/70">{{ $category->name }}</p>
+                    <p class="text-sm font-semibold text-cream/70">{{ $category->name }}</p>
                     <div class="mt-2 grid sm:grid-cols-2 gap-2">
                         @foreach($category->services as $service)
-                            <label class="flex items-start gap-2 rounded-xl border border-black/10 p-3 cursor-pointer hover:border-gold has-[:checked]:border-gold has-[:checked]:bg-gold/5 transition">
+                            <label class="flex items-start gap-2 rounded-xl border border-white/10 p-3 cursor-pointer hover:border-gold has-[:checked]:border-gold has-[:checked]:bg-gold/5 transition">
                                 <input type="checkbox" name="services[]" value="{{ $service->id }}" class="mt-1 rounded text-gold focus:ring-gold"
                                        @checked(collect(old('services'))->contains($service->id) || $preselectedSlug === $service->slug)>
                                 <span>
-                                    <span class="font-medium text-navy">{{ $service->name }}</span>
-                                    <span class="block text-xs text-charcoal/60">{{ $service->priceLabel() }}</span>
+                                    <span class="font-medium text-cream">{{ $service->name }}</span>
+                                    <span class="block text-xs text-cream/60">{{ $service->priceLabel() }}</span>
                                 </span>
                             </label>
                         @endforeach
                     </div>
                 </div>
             @empty
-                <p class="text-charcoal/60">No services available to book online right now.</p>
+                <p class="text-cream/60">No services available to book online right now.</p>
             @endforelse
         </fieldset>
 
         <fieldset class="card p-6 space-y-4">
-            <legend class="px-1 inline-flex items-center gap-2 font-semibold text-navy"><x-icon name="clock" class="w-5 h-5 text-gold"/> Preferred appointment</legend>
+            <legend class="px-1 inline-flex items-center gap-2 font-semibold text-cream"><x-icon name="clock" class="w-5 h-5 text-gold"/> Preferred appointment</legend>
             <div class="grid sm:grid-cols-2 gap-4">
                 <div>
                     <label for="preferred_date" class="block text-sm font-medium">Preferred date <span class="text-accent-red">*</span></label>
@@ -129,17 +129,17 @@
                 </div>
             </div>
             <div>
-                <label for="notes" class="block text-sm font-medium">Notes <span class="text-charcoal/50">(optional)</span></label>
+                <label for="notes" class="block text-sm font-medium">Notes <span class="text-cream/50">(optional)</span></label>
                 <textarea id="notes" name="notes" rows="3" maxlength="1000" class="mt-1 w-full rounded-xl border-gray-300 focus:border-gold focus:ring-gold">{{ old('notes') }}</textarea>
             </div>
         </fieldset>
 
         <fieldset class="card p-6 space-y-3">
-            <legend class="px-1 inline-flex items-center gap-2 font-semibold text-navy"><x-icon name="shield-check" class="w-5 h-5 text-gold"/> Consent</legend>
+            <legend class="px-1 inline-flex items-center gap-2 font-semibold text-cream"><x-icon name="shield-check" class="w-5 h-5 text-gold"/> Consent</legend>
             <label class="flex items-start gap-2">
                 <input type="checkbox" name="privacy_consent" value="1" required class="mt-1 rounded text-gold focus:ring-gold" @checked(old('privacy_consent'))>
                 <span class="text-sm">I agree to the storing of my booking information as described in the
-                    <a href="{{ route('privacy') }}" class="underline text-navy">Privacy Policy</a>. <span class="text-accent-red">*</span></span>
+                    <a href="{{ route('privacy') }}" class="underline text-cream">Privacy Policy</a>. <span class="text-accent-red">*</span></span>
             </label>
             @error('privacy_consent')<p class="text-sm text-accent-red">{{ $message }}</p>@enderror
             <label class="flex items-start gap-2">

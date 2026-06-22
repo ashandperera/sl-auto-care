@@ -9,7 +9,14 @@ are **feature-flagged** and ship disabled in production until the owner enables 
 - Roles: `cashier`, `admin`, `super_admin` (`UserRole`). Login with active-account
   enforcement, session-fixation protection, role-based inactivity timeouts and access
   logging (`staff_access_logs`, context `phase2_staff_portal`).
-- Bootstrap accounts from the shell: `php artisan staff:create --role=super_admin`.
+- Bootstrap the first account from the shell: `php artisan staff:create --role=super_admin`.
+- **Staff account management UI** (`/admin/staff`, super-admin): create/edit/remove
+  cashier/admin/super_admin accounts, set role + active status, reset passwords. Guards
+  against self-lockout (cannot demote/deactivate/delete your own account); audited.
+- **Professional dashboard UI**: sidebar-shell admin theme (deep-navy nav + light
+  content, gold accents), dashboard overview with live stat tiles + attention queue,
+  refined inputs/tables/badges across all staff screens. Independent of the public
+  marketing theme.
 
 ### Booking engine
 - `BookingTransitionService` enforces the `BookingStatus` state machine, writes an

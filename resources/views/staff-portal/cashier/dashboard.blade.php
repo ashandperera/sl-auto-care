@@ -13,13 +13,6 @@
 @section('content')
 <h1 class="text-2xl font-bold text-navy">Cashier desk</h1>
 
-@if(session('status'))
-    <div role="status" class="mt-4 rounded border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">{{ session('status') }}</div>
-@endif
-@if(session('error'))
-    <div role="alert" class="mt-4 rounded border border-accent-red bg-red-50 px-4 py-3 text-sm text-accent-red">{{ session('error') }}</div>
-@endif
-
 <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
     @foreach($columns as $status)
         @php($group = $bookings[$status->value] ?? collect())

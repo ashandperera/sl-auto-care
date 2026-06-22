@@ -38,7 +38,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="site-public min-h-screen flex flex-col">
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     @include('partials.header')

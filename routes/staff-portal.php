@@ -14,6 +14,7 @@ use App\Http\Controllers\Staff\ReviewController;
 use App\Http\Controllers\Staff\SettingsController;
 use App\Http\Controllers\Staff\StatisticsController;
 use App\Http\Controllers\Staff\SystemHealthController;
+use App\Http\Controllers\Staff\UserManagementController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -105,8 +106,15 @@ Route::prefix('admin')
                 Route::delete('reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
             });
 
-        // Settings + system health (super_admin only)
+        // Staff accounts, settings + system health (super_admin only)
         Route::middleware(['role:super_admin', 'session-timeout'])->group(function () {
+            Route::get('staff', [UserManagementController::class, 'index'])->name('users.index');
+            Route::get('staff/create', [UserManagementController::class, 'create'])->name('users.create');
+            Route::post('staff', [UserManagementController::class, 'store'])->name('users.store');
+            Route::get('staff/{user}/edit', [UserManagementController::class, 'edit'])->name('users.edit');
+            Route::patch('staff/{user}', [UserManagementController::class, 'update'])->name('users.update');
+            Route::delete('staff/{user}', [UserManagementController::class, 'destroy'])->name('users.destroy');
+
             Route::get('settings', [SettingsController::class, 'edit'])->name('settings.edit');
             Route::patch('settings', [SettingsController::class, 'update'])->name('settings.update');
             Route::get('system/health', [SystemHealthController::class, 'index'])->name('system.health');

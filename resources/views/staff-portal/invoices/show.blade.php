@@ -11,13 +11,6 @@
     <span class="inline-flex rounded-full px-3 py-1 text-sm font-semibold {{ $invoice->status->badgeClasses() }}">{{ $invoice->status->label() }}</span>
 </div>
 
-@if(session('status'))
-    <div role="status" class="mt-4 rounded border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">{{ session('status') }}</div>
-@endif
-@if(session('error'))
-    <div role="alert" class="mt-4 rounded border border-accent-red bg-red-50 px-4 py-3 text-sm text-accent-red">{{ session('error') }}</div>
-@endif
-
 <div class="mt-6 grid gap-6 lg:grid-cols-3">
     <div class="lg:col-span-2 space-y-6">
         <div class="bg-white border rounded-lg p-6">

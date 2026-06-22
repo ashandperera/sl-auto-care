@@ -6,10 +6,6 @@
     <span class="text-sm text-charcoal/60">{{ $bookings->total() }} booking(s)</span>
 </div>
 
-@if(session('error'))
-    <div role="alert" class="mt-4 rounded border border-accent-red bg-red-50 px-4 py-3 text-sm text-accent-red">{{ session('error') }}</div>
-@endif
-
 <form method="GET" class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5 bg-white border rounded-lg p-4">
     <input type="text" name="q" value="{{ $filters['q'] ?? '' }}" placeholder="Ref, name or phone"
            class="rounded border-gray-300 text-sm">

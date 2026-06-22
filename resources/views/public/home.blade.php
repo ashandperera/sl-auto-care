@@ -14,53 +14,127 @@
     };
 @endphp
 
+@push('head')
+    {{-- Display serif for the redesigned hero headline (elegant, editorial) --}}
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+@endpush
+
 @section('content')
 @include('partials.structured-data')
 
-{{-- ============ HERO ============ --}}
-<section class="relative bg-hero text-white overflow-hidden">
-    <div class="absolute inset-0 bg-grid" aria-hidden="true"></div>
-    <div class="relative mx-auto max-w-7xl px-4 pt-20 pb-24 md:pt-28 md:pb-32">
-        <div class="max-w-3xl" data-reveal>
-            <p class="eyebrow"><x-icon name="map-pin" class="w-4 h-4"/> Makola · Kiribathgoda</p>
-            <h1 class="mt-4 text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.05]">
-                We take care of <span class="text-gradient-gold">your vehicle</span>, like it's our own.
-            </h1>
-            <p class="mt-6 text-lg text-white/75 max-w-xl">
-                Professional detailing, paint protection, lubrication, mechanical, electrical and
-                diagnostic care — delivered with experienced workmanship and real attention to detail.
-            </p>
-            <div class="mt-8 flex flex-wrap gap-3">
-                <a href="{{ route('booking.create') }}" class="btn btn-primary">Book a Service <x-icon name="arrow-right" class="w-4 h-4"/></a>
-                <a href="{{ route('services.index') }}" class="btn btn-ghost-light">Explore Services</a>
-                <a href="{{ route('contact') }}" class="btn btn-ghost-light"><x-icon name="navigation" class="w-5 h-5"/> Get Directions</a>
-            </div>
-        </div>
+{{-- ============ HERO (premium showcase) ============ --}}
+@php
+    $heroVehicles = [
+        ['key' => 'rangerover', 'label' => 'Range Rover', 'img' => 'images/hero_section/hero_rangerover.png'],
+        ['key' => 'bens',       'label' => 'Mercedes-AMG', 'img' => 'images/hero_section/hero_bens.png'],
+        ['key' => 'byd',        'label' => 'BYD Sealion',  'img' => 'images/hero_section/hero_byd.png'],
+        ['key' => 'toyota',     'label' => 'Toyota Aqua',  'img' => 'images/hero_section/hero_toyota.png'],
+    ];
+    $heroStats = [
+        ['icon' => 'car',          'n' => '1500+',  'l' => 'Vehicles Serviced'],
+        ['icon' => 'check-circle', 'n' => '7 Days', 'l' => 'A Week Available'],
+        ['icon' => 'clock',        'n' => '8AM–6PM','l' => 'Opening Hours'],
+        ['icon' => 'shield-check', 'n' => 'Premium','l' => 'Care Promise'],
+    ];
+    $heroCaps = [
+        ['icon' => 'sparkles',     't' => 'Detailing',         's' => 'Interior & Exterior'],
+        ['icon' => 'shield-check', 't' => 'Paint Protection',  's' => 'PPF & Sealants'],
+        ['icon' => 'droplet',      't' => 'Lubrication',       's' => 'Engine & Drivetrain'],
+        ['icon' => 'bolt',         't' => 'Diagnostics',       's' => 'Advanced Scanning'],
+        ['icon' => 'wrench',       't' => 'Mechanical Repairs','s' => 'Reliable & Precise'],
+    ];
+@endphp
 
-        {{-- Stat chips --}}
-        <dl class="relative mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl" data-reveal data-reveal-delay="120">
-            @php
-                $stats = [
-                    ['n' => $serviceCount.'+', 'l' => 'Services offered'],
-                    ['n' => $categoryCount, 'l' => 'Care categories'],
-                    ['n' => '7', 'l' => 'Days a week'],
-                    ['n' => '8–6', 'l' => 'Open daily'],
-                ];
-            @endphp
-            @foreach($stats as $stat)
-                <div class="glass-dark rounded-2xl px-5 py-4">
-                    <dd class="font-numeric text-3xl font-bold text-gold leading-none">{{ $stat['n'] }}</dd>
-                    <dt class="mt-1 text-xs uppercase tracking-wide text-white/60">{{ $stat['l'] }}</dt>
+<section class="relative isolate flex min-h-[660px] flex-col overflow-hidden bg-ink text-white lg:min-h-[780px]"
+         data-hero-morph
+         data-hero-vehicles="{{ json_encode(array_map(fn($v) => ['label' => $v['label'], 'img' => asset($v['img'])], $heroVehicles), JSON_HEX_APOS | JSON_HEX_QUOT) }}">
+
+    {{-- Background: gooey blur-morph between the vehicle scenes (full bleed) --}}
+    <div class="hero-morph absolute inset-0 -z-20" aria-hidden="true">
+        <img data-hero-img="1" src="{{ asset($heroVehicles[0]['img']) }}"
+             alt="S&L Auto Care — featured vehicle on the detailing stage"
+             class="absolute inset-0 h-full w-full object-cover object-center will-change-[opacity,filter]"
+             width="1672" height="941" loading="eager" fetchpriority="high">
+        <img data-hero-img="2" src="{{ asset($heroVehicles[1]['img']) }}" alt=""
+             class="absolute inset-0 h-full w-full object-cover object-center will-change-[opacity,filter]"
+             width="1672" height="941" loading="eager">
+    </div>
+    {{-- Legibility scrims (keep the left copy readable across all scenes) --}}
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/75 to-transparent" aria-hidden="true"></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-transparent to-ink/50" aria-hidden="true"></div>
+
+    {{-- Upper area: copy + stats + dots --}}
+    <div class="relative mx-auto flex w-full max-w-7xl flex-1 items-center px-4 pt-10 pb-8">
+        {{-- Floating stats card (top-right) --}}
+        <dl class="hero-stats absolute right-4 top-4 z-20 hidden grid-cols-4 gap-5 rounded-2xl px-6 py-5 lg:grid">
+            @foreach($heroStats as $stat)
+                <div class="text-center">
+                    <span class="mx-auto mb-2 inline-flex h-9 w-9 items-center justify-center rounded-lg text-gold ring-1 ring-gold/30">
+                        <x-icon :name="$stat['icon']" class="w-5 h-5"/>
+                    </span>
+                    <dd class="font-numeric text-lg font-bold leading-none text-white">{{ $stat['n'] }}</dd>
+                    <dt class="mt-1 text-[11px] leading-tight text-white/55">{{ $stat['l'] }}</dt>
                 </div>
             @endforeach
         </dl>
+
+        {{-- Left: copy --}}
+        <div class="max-w-xl" data-reveal>
+            <p class="eyebrow"><x-icon name="map-pin" class="w-4 h-4"/> Makola, Kiribathgoda</p>
+
+            <h1 class="hero-headline mt-5 text-5xl sm:text-6xl lg:text-[4.25rem]">
+                Excellence<br>
+                in every <span class="text-gradient-gold italic">detail.</span><br>
+                Every time.
+            </h1>
+
+            <div class="hero-rule mt-7"></div>
+
+            <p class="mt-6 max-w-md text-base leading-relaxed text-white/70">
+                Premium auto care with meticulous attention. From advanced protection to
+                precision service, we elevate every drive.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+                <a href="{{ route('booking.create') }}" class="btn btn-primary">Book Appointment <x-icon name="arrow-right" class="w-4 h-4"/></a>
+                <a href="{{ route('services.index') }}" class="btn btn-ghost-light">Explore Services <x-icon name="arrow-right" class="w-4 h-4"/></a>
+            </div>
+
+            <a href="{{ $settings->get('business.map_url') }}" rel="noopener" target="_blank"
+               class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-gold transition hover:text-gold-300">
+                <x-icon name="navigation" class="w-4 h-4"/> Get Directions <x-icon name="chevron-right" class="w-4 h-4"/>
+            </a>
+        </div>
+
+        {{-- Carousel dots (bottom-right) --}}
+        <div class="absolute bottom-6 right-4 z-20 flex items-center gap-2.5">
+            @foreach($heroVehicles as $i => $v)
+                <button type="button" class="hero-dot" data-hero-dot data-index="{{ $i }}"
+                        aria-current="{{ $i === 0 ? 'true' : 'false' }}"
+                        aria-label="Show {{ $v['label'] }}"></button>
+            @endforeach
+        </div>
     </div>
-    <div class="absolute bottom-0 inset-x-0 h-16 bg-gradient-to-b from-transparent to-neutral-light"></div>
+
+    {{-- Capability strip (bottom band) --}}
+    <div class="relative z-10 border-t border-white/10 bg-ink/40 backdrop-blur-sm">
+        <ul class="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-5 px-4 py-5 sm:grid-cols-3 lg:grid-cols-5">
+            @foreach($heroCaps as $cap)
+                <li class="hero-cap">
+                    <span class="hero-cap-ico"><x-icon :name="$cap['icon']" class="w-5 h-5"/></span>
+                    <span class="min-w-0">
+                        <span class="block text-sm font-semibold text-white">{{ $cap['t'] }}</span>
+                        <span class="block text-xs text-white/55">{{ $cap['s'] }}</span>
+                    </span>
+                </li>
+            @endforeach
+        </ul>
+    </div>
 </section>
 
 {{-- ============ CAPABILITIES STRIP ============ --}}
-<section class="border-y border-black/5 bg-white">
-    <div class="mx-auto max-w-7xl px-4 py-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-semibold text-navy/70">
+<section class="border-y border-white/10 bg-surface">
+    <div class="mx-auto max-w-7xl px-4 py-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-semibold text-cream/70">
         @foreach(['Vehicle Detailing','Paint Protection','Oil & Lubrication','Mechanical Repairs','EFI Tuning & Diagnostics','Genuine Parts'] as $cap)
             <span class="inline-flex items-center gap-2"><x-icon name="check-circle" class="w-4 h-4 text-gold"/> {{ $cap }}</span>
         @endforeach
@@ -72,28 +146,28 @@
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4" data-reveal>
         <div>
             <p class="eyebrow"><x-icon name="sparkles" class="w-4 h-4"/> What we do</p>
-            <h2 class="mt-3 text-3xl md:text-4xl font-bold text-navy">Signature services</h2>
+            <h2 class="mt-3 text-3xl md:text-4xl font-bold text-cream">Signature services</h2>
         </div>
-        <a href="{{ route('services.index') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-gold transition">
+        <a href="{{ route('services.index') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-cream hover:text-gold transition">
             View all services <x-icon name="arrow-right" class="w-4 h-4"/>
         </a>
     </div>
 
     @if($featuredServices->isEmpty())
-        <p class="mt-8 text-charcoal/70">Services will be listed here soon.</p>
+        <p class="mt-8 text-cream/70">Services will be listed here soon.</p>
     @else
         <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             @foreach($featuredServices as $i => $service)
-                <article class="card card-hover p-6 flex flex-col {{ $i === 0 ? 'lg:row-span-2 lg:col-span-1 bg-navy text-white !border-navy-700' : '' }}"
+                <article class="card card-hover p-6 flex flex-col {{ $i === 0 ? 'lg:row-span-2 lg:col-span-1 bg-surface text-white !border-white/10' : '' }}"
                          data-reveal data-reveal-delay="{{ $i * 70 }}">
                     <span class="inline-flex w-12 h-12 items-center justify-center rounded-xl {{ $i === 0 ? 'bg-white/10 text-gold' : 'bg-gold/10 text-gold' }}">
                         <x-icon :name="$iconFor($service)" class="w-6 h-6"/>
                     </span>
-                    <h3 class="mt-5 text-xl font-semibold {{ $i === 0 ? 'text-white' : 'text-navy' }}">{{ $service->name }}</h3>
-                    <p class="mt-2 text-sm {{ $i === 0 ? 'text-white/70' : 'text-charcoal/70' }} flex-1">{{ $service->short_description }}</p>
+                    <h3 class="mt-5 text-xl font-semibold {{ $i === 0 ? 'text-white' : 'text-cream' }}">{{ $service->name }}</h3>
+                    <p class="mt-2 text-sm {{ $i === 0 ? 'text-white/70' : 'text-cream/70' }} flex-1">{{ $service->short_description }}</p>
                     <div class="mt-5 flex items-center justify-between">
-                        <span class="font-numeric font-semibold {{ $i === 0 ? 'text-gold' : 'text-navy' }}">{{ $service->priceLabel() }}</span>
-                        <a href="{{ route('services.show', $service) }}" class="inline-flex items-center gap-1 text-sm font-semibold {{ $i === 0 ? 'text-gold' : 'text-navy hover:text-gold' }} transition">
+                        <span class="font-numeric font-semibold {{ $i === 0 ? 'text-gold' : 'text-cream' }}">{{ $service->priceLabel() }}</span>
+                        <a href="{{ route('services.show', $service) }}" class="inline-flex items-center gap-1 text-sm font-semibold {{ $i === 0 ? 'text-gold' : 'text-cream hover:text-gold' }} transition">
                             Learn more <x-icon name="chevron-right" class="w-4 h-4"/>
                         </a>
                     </div>
@@ -104,12 +178,12 @@
 </section>
 
 {{-- ============ WHY US ============ --}}
-<section class="bg-white border-y border-black/5">
+<section class="bg-surface border-y border-white/10">
     <div class="mx-auto max-w-7xl px-4 py-20">
         <div class="max-w-2xl" data-reveal>
             <p class="eyebrow"><x-icon name="shield-check" class="w-4 h-4"/> Why S&L Auto Care</p>
-            <h2 class="mt-3 text-3xl md:text-4xl font-bold text-navy">Established care you can trust</h2>
-            <p class="mt-3 text-charcoal/70">Originally S&amp;L Importers — a genuine oil and spare-parts dealer — now a full-service auto-care centre serving Makola and the greater Colombo north.</p>
+            <h2 class="mt-3 text-3xl md:text-4xl font-bold text-cream">Established care you can trust</h2>
+            <p class="mt-3 text-cream/70">Originally S&amp;L Importers — a genuine oil and spare-parts dealer — now a full-service auto-care centre serving Makola and the greater Colombo north.</p>
         </div>
         <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             @php
@@ -124,11 +198,11 @@
             @endphp
             @foreach($values as $i => $v)
                 <div class="card p-6" data-reveal data-reveal-delay="{{ $i * 60 }}">
-                    <span class="inline-flex w-11 h-11 items-center justify-center rounded-xl bg-navy/5 text-navy">
+                    <span class="inline-flex w-11 h-11 items-center justify-center rounded-xl bg-white/5 text-cream">
                         <x-icon :name="$v['icon']" class="w-6 h-6"/>
                     </span>
-                    <h3 class="mt-4 font-semibold text-navy">{{ $v['title'] }}</h3>
-                    <p class="mt-1.5 text-sm text-charcoal/70">{{ $v['body'] }}</p>
+                    <h3 class="mt-4 font-semibold text-cream">{{ $v['title'] }}</h3>
+                    <p class="mt-1.5 text-sm text-cream/70">{{ $v['body'] }}</p>
                 </div>
             @endforeach
         </div>
@@ -139,7 +213,7 @@
 <section class="mx-auto max-w-7xl px-4 py-20">
     <div class="text-center max-w-2xl mx-auto" data-reveal>
         <p class="eyebrow justify-center"><x-icon name="check-circle" class="w-4 h-4"/> Simple process</p>
-        <h2 class="mt-3 text-3xl md:text-4xl font-bold text-navy">From booking to collection</h2>
+        <h2 class="mt-3 text-3xl md:text-4xl font-bold text-cream">From booking to collection</h2>
     </div>
     <ol class="mt-12 grid gap-6 md:grid-cols-4">
         @php
@@ -153,8 +227,8 @@
         @foreach($steps as $i => $step)
             <li class="relative" data-reveal data-reveal-delay="{{ $i * 80 }}">
                 <span class="font-numeric text-5xl font-bold text-gold/30">0{{ $i + 1 }}</span>
-                <h3 class="mt-2 font-semibold text-navy">{{ $step[0] }}</h3>
-                <p class="mt-1 text-sm text-charcoal/70">{{ $step[1] }}</p>
+                <h3 class="mt-2 font-semibold text-cream">{{ $step[0] }}</h3>
+                <p class="mt-1 text-sm text-cream/70">{{ $step[1] }}</p>
             </li>
         @endforeach
     </ol>
@@ -162,23 +236,23 @@
 
 {{-- ============ GALLERY PREVIEW ============ --}}
 @if($galleryPreview->isNotEmpty())
-<section class="bg-white border-y border-black/5">
+<section class="bg-surface border-y border-white/10">
     <div class="mx-auto max-w-7xl px-4 py-20">
         <div class="flex items-end justify-between" data-reveal>
             <div>
                 <p class="eyebrow"><x-icon name="sparkles" class="w-4 h-4"/> Our work</p>
-                <h2 class="mt-3 text-3xl md:text-4xl font-bold text-navy">Recent results</h2>
+                <h2 class="mt-3 text-3xl md:text-4xl font-bold text-cream">Recent results</h2>
             </div>
-            <a href="{{ route('gallery') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-gold transition">View gallery <x-icon name="arrow-right" class="w-4 h-4"/></a>
+            <a href="{{ route('gallery') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-cream hover:text-gold transition">View gallery <x-icon name="arrow-right" class="w-4 h-4"/></a>
         </div>
         <div class="mt-8 grid grid-cols-2 md:grid-cols-3 gap-4">
             @foreach($galleryPreview as $item)
-                <figure class="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-black/5 bg-neutral-light" data-reveal>
+                <figure class="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-ink" data-reveal>
                     @if($item->image_path)
                         <img src="{{ asset('storage/'.$item->image_path) }}" alt="{{ $item->alt_text }}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy">
                     @endif
                     @if($item->caption)
-                        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-900/80 to-transparent p-4 text-sm text-white">{{ $item->caption }}</figcaption>
+                        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent p-4 text-sm text-white">{{ $item->caption }}</figcaption>
                     @endif
                 </figure>
             @endforeach
@@ -192,9 +266,9 @@
     <div class="grid gap-6 lg:grid-cols-2">
         <div class="card p-8 lg:p-10" data-reveal>
             <p class="eyebrow"><x-icon name="map-pin" class="w-4 h-4"/> Visit the workshop</p>
-            <h2 class="mt-3 text-2xl md:text-3xl font-bold text-navy">Find us in Makola</h2>
-            <address class="mt-4 not-italic text-charcoal/80">{!! nl2br(e($settings->get('business.address'))) !!}</address>
-            <p class="mt-3 inline-flex items-center gap-2 text-charcoal/70"><x-icon name="clock" class="w-5 h-5 text-gold"/> {!! nl2br(e($settings->get('business.hours'))) !!}</p>
+            <h2 class="mt-3 text-2xl md:text-3xl font-bold text-cream">Find us in Makola</h2>
+            <address class="mt-4 not-italic text-cream/80">{!! nl2br(e($settings->get('business.address'))) !!}</address>
+            <p class="mt-3 inline-flex items-center gap-2 text-cream/70"><x-icon name="clock" class="w-5 h-5 text-gold"/> {!! nl2br(e($settings->get('business.hours'))) !!}</p>
             <div class="mt-6 flex flex-wrap gap-3">
                 <a href="{{ $settings->get('business.map_url') }}" rel="noopener" target="_blank" class="btn btn-secondary"><x-icon name="navigation" class="w-5 h-5"/> Get Directions</a>
                 <a href="{{ route('contact') }}" class="btn btn-outline">Contact details</a>

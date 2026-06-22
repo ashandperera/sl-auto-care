@@ -13,7 +13,7 @@
 
 <div class="mx-auto max-w-7xl px-4 py-12">
     @if($posts->isEmpty())
-        <div class="card p-12 text-center text-charcoal/60">No news yet. Check back soon.</div>
+        <div class="card p-12 text-center text-cream/60">No news yet. Check back soon.</div>
     @else
         <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             @foreach($posts as $post)
@@ -22,9 +22,9 @@
                         <img src="{{ asset('storage/'.$post->cover_image_path) }}" alt="{{ $post->title }}" class="aspect-[16/9] w-full object-cover transition group-hover:scale-105" loading="lazy">
                     @endif
                     <div class="p-5">
-                        <p class="text-xs text-charcoal/50">{{ $post->published_at?->format('j M Y') }}</p>
-                        <h2 class="mt-1 font-semibold text-navy group-hover:text-gold transition">{{ $post->title }}</h2>
-                        @if($post->excerpt)<p class="mt-2 text-sm text-charcoal/70">{{ $post->excerpt }}</p>@endif
+                        <p class="text-xs text-cream/50">{{ $post->published_at?->format('j M Y') }}</p>
+                        <h2 class="mt-1 font-semibold text-cream group-hover:text-gold transition">{{ $post->title }}</h2>
+                        @if($post->excerpt)<p class="mt-2 text-sm text-cream/70">{{ $post->excerpt }}</p>@endif
                     </div>
                 </a>
             @endforeach

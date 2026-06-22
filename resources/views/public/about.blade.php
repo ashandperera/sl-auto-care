@@ -14,7 +14,7 @@
 
 <div class="mx-auto max-w-5xl px-4 py-14">
     <div class="grid gap-10 lg:grid-cols-3">
-        <div class="lg:col-span-2 space-y-4 text-charcoal/80 leading-relaxed">
+        <div class="lg:col-span-2 space-y-4 text-cream/80 leading-relaxed">
             <p>
                 {{ $settings->get('business.name') }} is an established automotive detailing and vehicle-care
                 centre in Makola, near Kiribathgoda, Sri Lanka. The business originally operated as
@@ -35,7 +35,7 @@
 
         <div class="card p-6">
             <h2 class="text-sm font-semibold uppercase tracking-[0.18em] text-gold">Areas we serve</h2>
-            <p class="mt-3 text-sm text-charcoal/80">{{ $settings->get('business.areas_served') }}</p>
+            <p class="mt-3 text-sm text-cream/80">{{ $settings->get('business.areas_served') }}</p>
             <a href="{{ route('contact') }}" class="btn btn-secondary w-full mt-5"><x-icon name="navigation" class="w-5 h-5"/> Contact &amp; Directions</a>
         </div>
     </div>
@@ -51,24 +51,24 @@
         @endphp
         @foreach($caps as $i => $c)
             <div class="card p-6" data-reveal data-reveal-delay="{{ $i * 60 }}">
-                <span class="inline-flex w-11 h-11 items-center justify-center rounded-xl bg-navy/5 text-navy"><x-icon :name="$c[0]" class="w-6 h-6"/></span>
-                <h3 class="mt-4 font-semibold text-navy">{{ $c[1] }}</h3>
-                <p class="mt-1 text-sm text-charcoal/70">{{ $c[2] }}</p>
+                <span class="inline-flex w-11 h-11 items-center justify-center rounded-xl bg-white/5 text-cream"><x-icon :name="$c[0]" class="w-6 h-6"/></span>
+                <h3 class="mt-4 font-semibold text-cream">{{ $c[1] }}</h3>
+                <p class="mt-1 text-sm text-cream/70">{{ $c[2] }}</p>
             </div>
         @endforeach
     </div>
 
     @if($reviews->isNotEmpty())
         <div class="mt-16">
-            <h2 class="text-2xl font-extrabold text-navy">What our customers say</h2>
+            <h2 class="text-2xl font-extrabold text-cream">What our customers say</h2>
             <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach($reviews as $review)
                     <figure class="card p-6" data-reveal>
                         <div class="text-gold" aria-label="{{ $review->rating }} out of 5">
-                            {{ str_repeat('★', $review->rating) }}<span class="text-charcoal/20">{{ str_repeat('★', 5 - $review->rating) }}</span>
+                            {{ str_repeat('★', $review->rating) }}<span class="text-cream/20">{{ str_repeat('★', 5 - $review->rating) }}</span>
                         </div>
-                        <blockquote class="mt-3 text-sm text-charcoal/80">{{ $review->body }}</blockquote>
-                        <figcaption class="mt-3 text-sm font-semibold text-navy">— {{ $review->author_name }}</figcaption>
+                        <blockquote class="mt-3 text-sm text-cream/80">{{ $review->body }}</blockquote>
+                        <figcaption class="mt-3 text-sm font-semibold text-cream">— {{ $review->author_name }}</figcaption>
                     </figure>
                 @endforeach
             </div>

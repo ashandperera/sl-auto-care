@@ -32,7 +32,7 @@
     @if($categories->isNotEmpty())
         <nav class="flex flex-wrap gap-2 mb-12" aria-label="Service categories">
             @foreach($categories as $category)
-                <a href="#cat-{{ $category->slug }}" class="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-navy hover:border-gold hover:text-gold transition">{{ $category->name }}</a>
+                <a href="#cat-{{ $category->slug }}" class="rounded-full border border-white/10 bg-surface px-4 py-2 text-sm font-semibold text-cream hover:border-gold hover:text-gold transition">{{ $category->name }}</a>
             @endforeach
         </nav>
     @endif
@@ -40,24 +40,24 @@
     @forelse($categories as $category)
         <section id="cat-{{ $category->slug }}" class="scroll-mt-24 mt-14 first:mt-0" data-reveal>
             <div class="flex items-center gap-3">
-                <span class="inline-flex w-11 h-11 items-center justify-center rounded-xl bg-navy/5 text-navy">
+                <span class="inline-flex w-11 h-11 items-center justify-center rounded-xl bg-white/5 text-cream">
                     <x-icon :name="$iconFor($category->name)" class="w-6 h-6"/>
                 </span>
                 <div>
-                    <h2 class="text-2xl font-bold text-navy">{{ $category->name }}</h2>
-                    @if($category->description)<p class="text-sm text-charcoal/60">{{ $category->description }}</p>@endif
+                    <h2 class="text-2xl font-bold text-cream">{{ $category->name }}</h2>
+                    @if($category->description)<p class="text-sm text-cream/60">{{ $category->description }}</p>@endif
                 </div>
             </div>
 
             <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach($category->services as $service)
                     <article class="card card-hover p-6 flex flex-col group">
-                        <h3 class="text-lg font-semibold text-navy">{{ $service->name }}</h3>
-                        <p class="mt-2 text-sm text-charcoal/70 flex-1">{{ $service->short_description }}</p>
+                        <h3 class="text-lg font-semibold text-cream">{{ $service->name }}</h3>
+                        <p class="mt-2 text-sm text-cream/70 flex-1">{{ $service->short_description }}</p>
                         <div class="mt-4 flex items-center justify-between">
-                            <span class="font-numeric font-semibold text-navy">{{ $service->priceLabel() }}</span>
+                            <span class="font-numeric font-semibold text-cream">{{ $service->priceLabel() }}</span>
                             @if($service->estimated_duration_minutes)
-                                <span class="inline-flex items-center gap-1 text-xs text-charcoal/50"><x-icon name="clock" class="w-3.5 h-3.5"/> ~{{ $service->estimated_duration_minutes }} min</span>
+                                <span class="inline-flex items-center gap-1 text-xs text-cream/50"><x-icon name="clock" class="w-3.5 h-3.5"/> ~{{ $service->estimated_duration_minutes }} min</span>
                             @endif
                         </div>
                         <div class="mt-5 flex gap-2">
@@ -69,7 +69,7 @@
             </div>
         </section>
     @empty
-        <p class="text-charcoal/70">Services will be published here soon. Please <a class="text-navy underline" href="{{ route('contact') }}">contact us</a> for details.</p>
+        <p class="text-cream/70">Services will be published here soon. Please <a class="text-cream underline" href="{{ route('contact') }}">contact us</a> for details.</p>
     @endforelse
 </div>
 @endsection
