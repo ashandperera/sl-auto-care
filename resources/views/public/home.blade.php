@@ -45,7 +45,7 @@
     ];
 @endphp
 
-<section class="relative isolate flex min-h-[660px] flex-col overflow-hidden bg-ink text-white lg:min-h-[780px]"
+<section class="hero-screen relative isolate flex h-dvh max-h-dvh flex-col overflow-hidden bg-ink text-white"
          data-hero-morph
          data-hero-vehicles="{{ json_encode(array_map(fn($v) => ['label' => $v['label'], 'img' => asset($v['img'])], $heroVehicles), JSON_HEX_APOS | JSON_HEX_QUOT) }}">
 
@@ -64,34 +64,34 @@
     <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink/25 via-transparent to-ink/15" aria-hidden="true"></div>
 
     {{-- Upper area: copy + stats + dots --}}
-    <div class="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pb-8 pt-24 lg:pt-28">
-        <div class="w-full" data-reveal>
-            <a href="{{ route('home') }}" class="hero-brand group mb-8 inline-block lg:mb-10" data-hero-brand aria-label="{{ $settings->get('business.name') }} — home">
-                <img src="{{ asset('images/logo.png') }}" alt="" class="hero-brand-logo h-14 w-auto sm:h-16 lg:h-[4.5rem]" width="160" height="126" role="presentation">
+    <div class="hero-body relative mx-auto flex w-full max-w-7xl min-h-0 flex-1 flex-col justify-center px-4 pb-2 pt-[4.75rem]">
+        <div class="w-full min-h-0" data-reveal>
+            <a href="{{ route('home') }}" class="hero-brand group mb-4 inline-block sm:mb-5 lg:mb-6" data-hero-brand aria-label="{{ $settings->get('business.name') }} — home">
+                <img src="{{ asset('images/logo.png') }}" alt="" class="hero-brand-logo h-12 w-auto sm:h-14 lg:h-16" width="160" height="126" role="presentation">
             </a>
 
-            <div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-x-10 xl:gap-x-14">
+            <div class="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-x-8 xl:gap-x-12">
                 <div class="max-w-xl">
-                    <h1 class="hero-headline text-4xl sm:text-5xl lg:text-[3.35rem]">
+                    <h1 class="hero-headline text-4xl sm:text-5xl lg:text-[3.15rem] xl:text-[3.35rem]">
                         Excellence<br>
                         in every <span class="text-gradient-gold italic">detail.</span><br>
                         Every time.
                     </h1>
 
-                    <div class="hero-rule mt-7"></div>
+                    <div class="hero-rule mt-4 lg:mt-5"></div>
 
-                    <p class="mt-6 max-w-md text-base leading-relaxed text-white/70">
+                    <p class="mt-4 max-w-md text-sm leading-relaxed text-white/70 sm:text-base lg:mt-5">
                         Premium auto care with meticulous attention. From advanced protection to
                         precision service, we elevate every drive.
                     </p>
 
-                    <div class="mt-8 flex flex-wrap items-center gap-3">
-                        <a href="{{ route('booking.create') }}" class="btn btn-primary">Book Appointment <x-icon name="arrow-right" class="w-4 h-4"/></a>
-                        <a href="{{ route('services.index') }}" class="btn btn-ghost-light">Explore Services <x-icon name="arrow-right" class="w-4 h-4"/></a>
+                    <div class="mt-5 flex flex-wrap items-center gap-3 lg:mt-6">
+                        <a href="{{ route('booking.create') }}" class="btn btn-primary !px-5 !py-2.5">Book Appointment <x-icon name="arrow-right" class="w-4 h-4"/></a>
+                        <a href="{{ route('services.index') }}" class="btn btn-ghost-light !px-5 !py-2.5">Explore Services <x-icon name="arrow-right" class="w-4 h-4"/></a>
                     </div>
 
                     <a href="{{ $settings->get('business.map_url') }}" rel="noopener" target="_blank"
-                       class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-gold transition hover:text-gold-300">
+                       class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-gold transition hover:text-gold-300 lg:mt-5">
                         <x-icon name="navigation" class="w-4 h-4"/> Get Directions <x-icon name="chevron-right" class="w-4 h-4"/>
                     </a>
                 </div>
@@ -113,8 +113,8 @@
             </div>
         </div>
 
-        {{-- Carousel dots (bottom-right) --}}
-        <div class="absolute bottom-6 right-4 z-20 flex items-center gap-2.5">
+        {{-- Carousel dots (above capability strip) --}}
+        <div class="hero-dots mt-3 flex shrink-0 items-center justify-end gap-2.5 lg:mt-4">
             @foreach($heroVehicles as $i => $v)
                 <button type="button" class="hero-dot" data-hero-dot data-index="{{ $i }}"
                         aria-current="{{ $i === 0 ? 'true' : 'false' }}"
@@ -124,8 +124,8 @@
     </div>
 
     {{-- Capability strip (bottom band) --}}
-    <div class="relative z-10 border-t border-white/10 bg-ink/20 backdrop-blur-sm">
-        <ul class="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-5 px-4 py-5 sm:grid-cols-3 lg:grid-cols-5">
+    <div class="hero-cap-strip relative z-10 shrink-0 border-t border-white/10 bg-ink/20 backdrop-blur-sm">
+        <ul class="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-3 px-4 py-3 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-5 lg:gap-x-6 lg:py-4">
             @foreach($heroCaps as $cap)
                 <li class="hero-cap">
                     <span class="hero-cap-ico"><x-icon :name="$cap['icon']" class="w-5 h-5"/></span>
