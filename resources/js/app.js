@@ -182,3 +182,168 @@ if (header) {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 }
+
+// ============================================================
+// MOBILE NAV — vanilla JS (CSP-safe; replaces Alpine @click)
+// ============================================================
+function initMobileNav() {
+    const root = document.querySelector('[data-mobile-nav-root]');
+    if (!root) return;
+    const toggle = root.querySelector('[data-mobile-nav-toggle]');
+    const nav = document.getElementById('mobile-nav');
+    if (!toggle || !nav) return;
+
+    const open = () => {
+        root.classList.add('nav-open');
+        nav.classList.add('is-open');
+        toggle.setAttribute('aria-expanded', 'true');
+    };
+    const close = () => {
+        root.classList.remove('nav-open');
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+    };
+
+    toggle.addEventListener('click', () => root.classList.contains('nav-open') ? close() : open());
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+    document.addEventListener('click', (e) => { if (!root.contains(e.target)) close(); }, { passive: true });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+}
+
+// ============================================================
+// ANIMATED NUMBER COUNTERS
+// ============================================================
+function initCounters() {
+    const els = document.querySelectorAll('[data-counter]');
+    if (!els.length) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            observer.unobserve(entry.target);
+            const el = entry.target;
+            const rawNum = parseFloat(el.dataset.counter);
+            const target = el.dataset.counterTarget || String(rawNum);
+            if (reduce || isNaN(rawNum)) { el.textContent = target; return; }
+            const duration = 1800;
+            const start = performance.now();
+            const hasSuffix = target.endsWith('+');
+            const hasComma = target.includes(',');
+            const update = (now) => {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = Math.round(rawNum * eased);
+                el.textContent = (hasComma ? current.toLocaleString() : current) + (hasSuffix ? '+' : '');
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    el.textContent = target;
+                    el.classList.add('counter-popped');
+                    el.addEventListener('animationend', () => el.classList.remove('counter-popped'), { once: true });
+                }
+            };
+            requestAnimationFrame(update);
+        });
+    }, { threshold: 0.5 });
+
+    els.forEach(el => observer.observe(el));
+}
+
+// ============================================================
+// AMBIENT GOLD PARTICLES IN HERO
+// ============================================================
+function initHeroParticles() {
+    const hero = document.querySelector('[data-hero-morph]');
+    if (!hero) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const container = document.createElement('div');
+    container.className = 'hero-particles';
+    container.setAttribute('aria-hidden', 'true');
+    const count = window.innerWidth < 768 ? 7 : 16;
+    for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'hero-particle';
+        const size = Math.random() * 2.5 + 0.5;
+        p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${35+Math.random()*55}%;animation-duration:${5+Math.random()*7}s;animation-delay:${Math.random()*9}s;`;
+        container.appendChild(p);
+    }
+    hero.insertBefore(container, hero.firstChild);
+}
+
+// ============================================================
+// PROCESS STEP CONNECTOR LINES
+// ============================================================
+function initProcessLines() {
+    const connectors = document.querySelectorAll('.process-connector');
+    if (!connectors.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        connectors.forEach(c => c.classList.add('is-animated'));
+        return;
+    }
+    const ol = connectors[0]?.closest('ol');
+    if (!ol) return;
+    const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        connectors.forEach((c, i) => setTimeout(() => c.classList.add('is-animated'), i * 500 + 300));
+    }, { threshold: 0.25 });
+    observer.observe(ol);
+}
+
+// ============================================================
+// SCROLL PROGRESS BAR
+// ============================================================
+function initScrollProgress() {
+    const bar = document.getElementById('scroll-progress');
+    if (!bar) return;
+    const update = () => {
+        const total = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = total > 0 ? `${(window.scrollY / total) * 100}%` : '0%';
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+}
+
+// ============================================================
+// STICKY MOBILE BOOK BUTTON
+// (hides when the hero's own Book button is in view)
+// ============================================================
+function initStickyBookBtn() {
+    const btn = document.querySelector('.sticky-book-btn');
+    if (!btn) return;
+    const heroCta = document.querySelector('[data-hero-morph]');
+    if (!heroCta) return;
+    const observer = new IntersectionObserver(([entry]) => {
+        btn.classList.toggle('hide', entry.isIntersecting);
+    }, { threshold: 0.1 });
+    observer.observe(heroCta);
+}
+
+// ============================================================
+// CONTACT PAGE: copy address button (replaces Alpine @click)
+// ============================================================
+function initCopyAddress() {
+    document.querySelectorAll('[data-copy-address]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const addr = document.getElementById('business-address');
+            if (!addr) return;
+            try {
+                await navigator.clipboard.writeText(addr.innerText);
+                const label = btn.querySelector('.copy-btn-label');
+                if (label) {
+                    label.textContent = 'Copied!';
+                    setTimeout(() => { label.textContent = 'Copy address'; }, 2200);
+                }
+            } catch (_) {}
+        });
+    });
+}
+
+initMobileNav();
+initCounters();
+initHeroParticles();
+initProcessLines();
+initScrollProgress();
+initStickyBookBtn();
+initCopyAddress();

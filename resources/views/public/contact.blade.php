@@ -22,7 +22,7 @@
 </section>
 
 <div class="mx-auto max-w-7xl px-4 py-12">
-    <div class="grid gap-8 lg:grid-cols-2" x-data="{ copied: false }">
+    <div class="grid gap-8 lg:grid-cols-2">
         <div class="card p-7 space-y-6">
             {{-- quick actions --}}
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -30,10 +30,9 @@
                 @if($phone)<a href="tel:{{ $phone }}" class="flex flex-col items-center gap-1 rounded-xl bg-white/5 py-3 text-xs font-semibold text-cream hover:bg-white/10 transition"><x-icon name="phone" class="w-5 h-5 text-gold"/> Call</a>@endif
                 @if($wa)<a href="https://wa.me/{{ ltrim($wa, '+') }}" rel="noopener" class="flex flex-col items-center gap-1 rounded-xl bg-white/5 py-3 text-xs font-semibold text-cream hover:bg-white/10 transition"><x-icon name="whatsapp" class="w-5 h-5 text-[#25D366]"/> WhatsApp</a>@endif
                 <button type="button" class="flex flex-col items-center gap-1 rounded-xl bg-white/5 py-3 text-xs font-semibold text-cream hover:bg-white/10 transition"
-                        @click="navigator.clipboard.writeText(document.getElementById('business-address').innerText).then(() => { copied = true; setTimeout(() => copied = false, 2000); })">
+                        data-copy-address>
                     <x-icon name="copy" class="w-5 h-5 text-gold"/>
-                    <span x-show="!copied">Copy address</span>
-                    <span x-show="copied" x-cloak>Copied!</span>
+                    <span class="copy-btn-label">Copy address</span>
                 </button>
             </div>
 

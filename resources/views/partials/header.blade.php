@@ -15,9 +15,8 @@
     $isHome = request()->routeIs('home');
 @endphp
 
-<header data-site-header
+<header data-site-header data-mobile-nav-root
         @if($isHome) data-home-header @endif
-        x-data="{ open: false }"
         @class([
             'top-0 z-40 transition-all duration-300',
             'fixed inset-x-0 bg-transparent [&.is-scrolled]:bg-ink/95 [&.is-scrolled]:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] [&.is-scrolled]:border-b [&.is-scrolled]:border-white/10 [&.is-scrolled]:backdrop-blur-md' => $isHome,
@@ -61,16 +60,15 @@
                 </div>
 
                 <button type="button" class="inline-flex items-center justify-center rounded-xl p-2.5 text-cream ring-1 ring-white/15 bg-white/5 md:hidden"
-                        @click="open = !open" :aria-expanded="open.toString()" aria-controls="mobile-nav" aria-label="Toggle menu">
-                    <x-icon name="menu" x-show="!open" class="w-6 h-6" />
-                    <x-icon name="x" x-show="open" x-cloak class="w-6 h-6" />
+                        data-mobile-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle menu">
+                    <x-icon name="menu" class="w-6 h-6 nav-icon-menu" />
+                    <x-icon name="x" class="w-6 h-6 nav-icon-close" />
                 </button>
             </div>
         </div>
     </div>
 
-    <nav id="mobile-nav" class="md:hidden border-t border-white/10 bg-ink" x-show="open"
-         x-transition.origin.top x-cloak aria-label="Mobile">
+    <nav id="mobile-nav" class="md:hidden border-t border-white/10 bg-ink" aria-label="Mobile">
         <div class="px-4 py-4 space-y-1">
             @foreach($nav as $item)
                 <a href="{{ route($item['route']) }}" class="block rounded-lg px-3 py-2.5 font-semibold text-cream hover:bg-white/5">{{ $item['label'] }}</a>

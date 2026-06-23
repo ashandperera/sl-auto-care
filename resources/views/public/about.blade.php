@@ -40,6 +40,17 @@
         </div>
     </div>
 
+    {{-- Workshop image --}}
+    <div class="mt-12 workshop-img-wrap" data-reveal>
+        <img src="{{ asset('images/sample.jpg') }}"
+             alt="{{ $settings->get('business.name') }} workshop — Makola, Sri Lanka"
+             class="w-full h-60 sm:h-72 md:h-80 object-cover"
+             loading="lazy" width="1200" height="500">
+        <div class="workshop-img-caption">
+            <p class="text-sm font-semibold text-white drop-shadow">S&L Auto Care — Our Workshop in Makola</p>
+        </div>
+    </div>
+
     <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         @php
             $caps = [

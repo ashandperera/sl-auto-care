@@ -31,10 +31,10 @@
         ['key' => 'toyota',     'label' => 'Toyota Aqua',  'img' => 'images/hero_section/hero_toyota.png'],
     ];
     $heroStats = [
-        ['icon' => 'car',          'n' => '16,868+',  'l' => 'Vehicles Serviced'],
-        ['icon' => 'check-circle', 'n' => '7 Days', 'l' => 'A Week Available'],
-        ['icon' => 'clock',        'n' => '8AM–6PM','l' => 'Opening Hours'],
-        ['icon' => 'shield-check', 'n' => 'Premium','l' => 'Care Promise'],
+        ['icon' => 'car',          'n' => '16,868+',  'raw' => '16868', 'l' => 'Vehicles Serviced'],
+        ['icon' => 'check-circle', 'n' => '7 Days',   'raw' => null,    'l' => 'A Week Available'],
+        ['icon' => 'clock',        'n' => '8AM–6PM',  'raw' => null,    'l' => 'Opening Hours'],
+        ['icon' => 'shield-check', 'n' => 'Premium',  'raw' => null,    'l' => 'Care Promise'],
     ];
     $heroCaps = [
         ['icon' => 'sparkles',     't' => 'Detailing',         's' => 'Interior & Exterior'],
@@ -104,7 +104,8 @@
                                 <x-icon :name="$stat['icon']" class="w-5 h-5"/>
                             </span>
                             <div class="min-w-0">
-                                <dd class="font-numeric text-lg font-bold leading-none text-white">{{ $stat['n'] }}</dd>
+                                <dd class="font-numeric text-lg font-bold leading-none text-white"
+                                    @if(!empty($stat['raw'])) data-counter="{{ $stat['raw'] }}" data-counter-target="{{ $stat['n'] }}" @endif>{{ $stat['n'] }}</dd>
                                 <dt class="mt-1.5 text-xs leading-snug text-white/55">{{ $stat['l'] }}</dt>
                             </div>
                         </div>
@@ -138,6 +139,27 @@
         </ul>
     </div>
 </section>
+
+{{-- ============ MOBILE STATS STRIP (lg+ shows the hero stats card) ============ --}}
+<div class="mobile-stats-strip" role="region" aria-label="Key statistics">
+    @foreach($heroStats as $stat)
+    <div class="mobile-stats-strip-item">
+        <span class="inline-flex w-9 h-9 shrink-0 items-center justify-center rounded-xl bg-gold/10 text-gold">
+            <x-icon :name="$stat['icon']" class="w-4 h-4"/>
+        </span>
+        <div class="min-w-0">
+            <p class="font-numeric text-sm font-bold text-white leading-none"
+               @if(!empty($stat['raw'])) data-counter="{{ $stat['raw'] }}" data-counter-target="{{ $stat['n'] }}" @endif>{{ $stat['n'] }}</p>
+            <p class="mt-0.5 text-[0.7rem] text-white/50 leading-tight truncate">{{ $stat['l'] }}</p>
+        </div>
+    </div>
+    @endforeach
+</div>
+
+{{-- Sticky Book button visible on mobile until hero scrolls out of view --}}
+<a href="{{ route('booking.create') }}" class="sticky-book-btn btn btn-primary shadow-[0_8px_32px_-8px_rgba(201,162,74,0.6)] hide md:hidden">
+    Book a Service <x-icon name="arrow-right" class="w-4 h-4"/>
+</a>
 
 <!-- {{-- ============ CAPABILITIES STRIP ============ --}}
 <section class="border-y border-white/10 bg-surface">
@@ -233,7 +255,12 @@
         @endphp
         @foreach($steps as $i => $step)
             <li class="relative" data-reveal data-reveal-delay="{{ $i * 80 }}">
-                <span class="font-numeric text-5xl font-bold text-gold/30">0{{ $i + 1 }}</span>
+                @if($i < count($steps) - 1)
+                    <span class="process-connector" aria-hidden="true"></span>
+                @endif
+                <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gold/10 border border-gold/20 text-gold font-numeric text-xl font-bold mb-4">
+                    0{{ $i + 1 }}
+                </span>
                 <h3 class="mt-2 font-semibold text-cream">{{ $step[0] }}</h3>
                 <p class="mt-1 text-sm text-cream/70">{{ $step[1] }}</p>
             </li>

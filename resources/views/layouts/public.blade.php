@@ -43,6 +43,7 @@
     @stack('head')
 </head>
 <body class="site-public min-h-screen flex flex-col">
+    <div id="scroll-progress" aria-hidden="true"></div>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     @include('partials.header')

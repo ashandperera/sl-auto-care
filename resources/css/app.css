@@ -119,8 +119,10 @@
 
     /* --- Typography accents --- */
     .text-gradient-gold {
-        background-image: linear-gradient(120deg, var(--color-gold-300), var(--color-gold));
+        background-image: linear-gradient(120deg, var(--color-gold-300), var(--color-gold), var(--color-gold-300));
         -webkit-background-clip: text; background-clip: text; color: transparent;
+        background-size: 250% auto;
+        animation: gold-shimmer 5s linear infinite;
     }
     .eyebrow {
         @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em];
@@ -367,4 +369,154 @@
     }
     .hero-morph img[data-hero-img] { opacity: 0; transition: none; }
     .hero-morph img[data-hero-img="1"] { opacity: 1; }
+
+    /* ================================================================== */
+    /* MOBILE NAV — vanilla JS, no Alpine eval (CSP-safe)                 */
+    /* ================================================================== */
+
+    /* Close icon hidden by default; open icon visible */
+    .nav-icon-close { display: none; }
+    [data-mobile-nav-root].nav-open .nav-icon-menu  { display: none; }
+    [data-mobile-nav-root].nav-open .nav-icon-close { display: block; }
+
+    /* Slide-down panel (collapsed by default) */
+    #mobile-nav {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+    }
+    #mobile-nav.is-open { max-height: 540px; opacity: 1; }
+
+    /* ================================================================== */
+    /* SCROLL PROGRESS BAR                                                 */
+    /* ================================================================== */
+    #scroll-progress {
+        position: fixed; top: 0; left: 0;
+        height: 2px; width: 0%;
+        background: linear-gradient(90deg, var(--color-gold-300), var(--color-gold));
+        z-index: 9999;
+        transition: width 0.08s linear;
+        pointer-events: none;
+    }
+
+    /* ================================================================== */
+    /* AMBIENT GOLD PARTICLES                                              */
+    /* ================================================================== */
+    .hero-particles {
+        position: absolute; inset: 0;
+        pointer-events: none; overflow: hidden;
+        z-index: 2;
+    }
+    .hero-particle {
+        position: absolute; border-radius: 50%;
+        background: radial-gradient(circle, var(--color-gold-300) 0%, var(--color-gold) 100%);
+        animation: float-particle ease-in infinite;
+    }
+
+    /* ================================================================== */
+    /* MOBILE STATS STRIP (hidden on lg+ where the card is visible)        */
+    /* ================================================================== */
+    .mobile-stats-strip {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        background: var(--color-surface);
+        border-bottom: 1px solid rgb(255 255 255 / 0.07);
+    }
+    @media (min-width: 1024px) { .mobile-stats-strip { display: none; } }
+    .mobile-stats-strip-item {
+        display: flex; align-items: center; gap: 0.75rem;
+        padding: 0.9rem 1.1rem;
+        border-right: 1px solid rgb(255 255 255 / 0.06);
+        border-bottom: 1px solid rgb(255 255 255 / 0.06);
+    }
+    .mobile-stats-strip-item:nth-child(even) { border-right: none; }
+
+    /* ================================================================== */
+    /* PROCESS STEP CONNECTOR LINES                                        */
+    /* ================================================================== */
+    .process-connector {
+        position: absolute; top: 2.5rem;
+        left: calc(100% + 0.5rem); width: calc(100% - 1rem);
+        height: 2px; border-radius: 9999px;
+        background: rgb(255 255 255 / 0.07); overflow: hidden;
+        display: none;
+    }
+    @media (min-width: 768px) { .process-connector { display: block; } }
+    .process-connector::after {
+        content: ''; position: absolute; inset-y: 0; left: 0;
+        width: 0%;
+        background: linear-gradient(90deg, var(--color-gold-300), var(--color-gold));
+        border-radius: 9999px;
+        transition: width 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .process-connector.is-animated::after { width: 100%; }
+
+    /* ================================================================== */
+    /* CARD HOVER SHIMMER SWEEP                                            */
+    /* ================================================================== */
+    .card-hover { position: relative; overflow: hidden; }
+    .card-hover::after {
+        content: ''; position: absolute; inset: 0;
+        background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.04) 50%, transparent 60%);
+        transform: translateX(-100%);
+        transition: transform 0.55s ease;
+        pointer-events: none; border-radius: inherit; z-index: 1;
+    }
+    .card-hover:hover::after { transform: translateX(160%); }
+
+    /* ================================================================== */
+    /* WORKSHOP IMAGE (About page)                                         */
+    /* ================================================================== */
+    .workshop-img-wrap {
+        position: relative; border-radius: 1.5rem;
+        overflow: hidden; border: 1px solid rgb(255 255 255 / 0.08);
+    }
+    .workshop-img-wrap img { transition: transform 0.6s ease; }
+    .workshop-img-wrap:hover img { transform: scale(1.04); }
+    .workshop-img-wrap::after {
+        content: ''; position: absolute; inset: 0;
+        background: linear-gradient(to bottom, transparent 45%, rgb(10 10 11 / 0.72) 100%);
+        pointer-events: none;
+    }
+    .workshop-img-caption {
+        position: absolute; bottom: 0; left: 0; right: 0;
+        padding: 1rem 1.5rem; z-index: 1;
+    }
+
+    /* ================================================================== */
+    /* COUNTER DONE POP                                                    */
+    /* ================================================================== */
+    .counter-popped { animation: counter-pop 0.35s ease; }
+
+    /* ================================================================== */
+    /* STICKY MOBILE BOOK BUTTON                                           */
+    /* ================================================================== */
+    .sticky-book-btn {
+        position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%);
+        z-index: 30;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .sticky-book-btn.hide {
+        opacity: 0; transform: translateX(-50%) translateY(12px); pointer-events: none;
+    }
+    @media (min-width: 768px) { .sticky-book-btn { display: none; } }
+}
+
+/* ================================================================== */
+/* KEYFRAMES (outside @layer — globally accessible)                   */
+/* ================================================================== */
+@keyframes gold-shimmer {
+    0%   { background-position: -300% center; }
+    100% { background-position:  300% center; }
+}
+@keyframes float-particle {
+    0%   { opacity: 0; transform: translateY(0) translateX(0); }
+    15%  { opacity: 0.65; }
+    85%  { opacity: 0.2; }
+    100% { opacity: 0; transform: translateY(-90px) translateX(10px); }
+}
+@keyframes counter-pop {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.1); }
 }
