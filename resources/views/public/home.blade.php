@@ -31,7 +31,7 @@
         ['key' => 'toyota',     'label' => 'Toyota Aqua',  'img' => 'images/hero_section/hero_toyota.png'],
     ];
     $heroStats = [
-        ['icon' => 'car',          'n' => '13,879+',  'l' => 'Vehicles Serviced'],
+        ['icon' => 'car',          'n' => '1500+',  'l' => 'Vehicles Serviced'],
         ['icon' => 'check-circle', 'n' => '7 Days', 'l' => 'A Week Available'],
         ['icon' => 'clock',        'n' => '8AM–6PM','l' => 'Opening Hours'],
         ['icon' => 'shield-check', 'n' => 'Premium','l' => 'Care Promise'],
@@ -53,18 +53,18 @@
     <div class="hero-morph absolute inset-0 -z-20" aria-hidden="true">
         <img data-hero-img="1" src="{{ asset($heroVehicles[0]['img']) }}"
              alt="S&L Auto Care — featured vehicle on the detailing stage"
-             class="absolute inset-0 h-full w-full object-cover object-[72%_center] will-change-[opacity,filter]"
+             class="absolute inset-0 h-full w-full object-cover object-center will-change-[opacity,filter]"
              width="1672" height="941" loading="eager" fetchpriority="high">
         <img data-hero-img="2" src="{{ asset($heroVehicles[1]['img']) }}" alt=""
-             class="absolute inset-0 h-full w-full object-cover object-[72%_center] will-change-[opacity,filter]"
+             class="absolute inset-0 h-full w-full object-cover object-center will-change-[opacity,filter]"
              width="1672" height="941" loading="eager">
     </div>
-    {{-- Legibility scrims (light touch — vehicles stay visible on the right) --}}
-    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/95 via-ink/40 to-transparent" aria-hidden="true"></div>
-    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink/30 via-transparent to-ink/20" aria-hidden="true"></div>
+    {{-- Legibility scrims (keep the left copy readable across all scenes) --}}
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/75 to-transparent" aria-hidden="true"></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-transparent to-ink/50" aria-hidden="true"></div>
 
     {{-- Upper area: copy + stats + dots --}}
-    <div class="relative mx-auto flex w-full max-w-7xl flex-1 items-center px-4 pt-10 pb-8 mt-20">
+    <div class="relative mx-auto flex w-full max-w-7xl flex-1 items-center px-4 pt-10 pb-8">
         {{-- Floating stats card (top-right) --}}
         <dl class="hero-stats absolute right-4 top-4 z-20 hidden grid-cols-4 gap-5 rounded-2xl px-6 py-5 lg:grid">
             @foreach($heroStats as $stat)
@@ -80,7 +80,7 @@
 
         {{-- Left: copy --}}
         <div class="max-w-xl" data-reveal>
-            <p class="eyebrow"><x-icon name="map-pin" class="w-4 h-4"/> Makola | Kiribathgoda</p>
+            <p class="eyebrow"><x-icon name="map-pin" class="w-4 h-4"/> Makola, Kiribathgoda</p>
 
             <h1 class="hero-headline mt-5 text-5xl sm:text-6xl lg:text-[4.25rem]">
                 Excellence<br>
@@ -133,13 +133,13 @@
 </section>
 
 {{-- ============ CAPABILITIES STRIP ============ --}}
-<!-- <section class="border-y border-white/10 bg-surface">
+<section class="border-y border-white/10 bg-surface">
     <div class="mx-auto max-w-7xl px-4 py-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-semibold text-cream/70">
         @foreach(['Vehicle Detailing','Paint Protection','Oil & Lubrication','Mechanical Repairs','EFI Tuning & Diagnostics','Genuine Parts'] as $cap)
             <span class="inline-flex items-center gap-2"><x-icon name="check-circle" class="w-4 h-4 text-gold"/> {{ $cap }}</span>
         @endforeach
     </div>
-</section> -->
+</section>
 
 {{-- ============ FEATURED SERVICES (BENTO) ============ --}}
 <section class="mx-auto max-w-7xl px-4 py-20">

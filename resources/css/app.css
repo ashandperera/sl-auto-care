@@ -229,10 +229,6 @@
     /* Gooey image-morph stage: two stacked layers cross-dissolved with a blur
        ramp by the heroMorph Alpine component. Opacity/filter are driven inline
        in JS; these defaults just avoid a flash before Alpine boots. */
-    .hero-morph img[data-hero-img] {
-        opacity: 0;
-        transition: none;
-        filter: brightness(1.08) saturate(1.05);
-    }
+    .hero-morph img[data-hero-img] { opacity: 0; transition: none; }
     .hero-morph img[data-hero-img="1"] { opacity: 1; }
 }
