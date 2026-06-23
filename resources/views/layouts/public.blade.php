@@ -15,6 +15,10 @@
     <meta name="description" content="{{ $metaDescription }}">
     <link rel="canonical" href="{{ $canonical }}">
 
+    <link rel="icon" href="{{ asset('images/logo.jpg') }}" type="image/jpeg">
+    <link rel="shortcut icon" href="{{ asset('images/logo.jpg') }}" type="image/jpeg">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo.jpg') }}">
+
     {{-- Private/staff pages opt out of indexing via $noindex --}}
     @if(!empty($noindex))
         <meta name="robots" content="noindex, nofollow">
