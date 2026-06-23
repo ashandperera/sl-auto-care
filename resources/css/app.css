@@ -142,6 +142,75 @@
         mask-image: radial-gradient(70% 70% at 50% 30%, #000 40%, transparent 100%);
     }
 
+    /* --- Site brand (header) --- */
+    .site-brand-name {
+        letter-spacing: 0.12em;
+        white-space: nowrap;
+    }
+
+    /* Homepage: swap brand text ↔ logo in the nav when scrolled */
+    [data-site-header][data-home-header] .site-brand-logo-wrap {
+        display: inline-flex;
+        overflow: hidden;
+        max-width: 0;
+        opacity: 0;
+        transform: scale(0.92);
+        transition:
+            max-width 0.4s ease,
+            opacity 0.35s ease,
+            transform 0.35s ease;
+    }
+    [data-site-header][data-home-header].is-scrolled .site-brand-logo-wrap {
+        max-width: 3.75rem;
+        opacity: 1;
+        transform: scale(1);
+    }
+    [data-site-header][data-home-header] .site-brand-logo {
+        display: block;
+        height: 2.5rem;
+        width: auto;
+        max-width: none;
+        object-fit: contain;
+    }
+    [data-site-header][data-home-header] .site-brand-name {
+        max-width: 14rem;
+        opacity: 1;
+        transform: translateX(0);
+        overflow: hidden;
+        transition:
+            max-width 0.4s ease,
+            opacity 0.3s ease,
+            transform 0.3s ease;
+    }
+    [data-site-header][data-home-header].is-scrolled .site-brand-name {
+        max-width: 0;
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+
+    /* Hero brand lockup — logo in hero hides once the page is scrolled */
+    .hero-brand {
+        overflow: hidden;
+        max-height: 6rem;
+        transition:
+            opacity 0.35s ease,
+            transform 0.35s ease,
+            max-height 0.4s ease,
+            margin-bottom 0.4s ease;
+    }
+    body.is-scrolled .hero-brand {
+        opacity: 0;
+        max-height: 0;
+        margin-bottom: 0 !important;
+        transform: translateY(-10px);
+        pointer-events: none;
+    }
+    .hero-brand-logo {
+        display: block;
+        flex-shrink: 0;
+        filter: drop-shadow(0 8px 24px rgb(0 0 0 / 0.45));
+    }
+
     /* --- Nav underline --- */
     .nav-link { @apply relative text-sm font-semibold transition-colors; }
     .nav-link::after {
@@ -194,12 +263,36 @@
         background-image: linear-gradient(90deg, var(--color-gold-300), var(--color-gold) 60%, transparent);
     }
 
-    /* Floating stats card over the imagery */
+    /* Vertical stats card on the right of the hero */
     .hero-stats {
-        background: rgb(10 10 11 / 0.55);
+        min-width: 15.5rem;
+        overflow: hidden;
+        border-radius: 1rem;
         border: 1px solid rgb(255 255 255 / 0.10);
-        backdrop-filter: blur(14px);
+        background: rgb(10 10 11 / 0.62);
+        backdrop-filter: blur(16px);
         box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.8);
+    }
+    .hero-stat {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.35rem 1.75rem;
+    }
+    .hero-stat + .hero-stat {
+        border-top: 1px solid rgb(255 255 255 / 0.08);
+    }
+    .hero-stat-ico {
+        display: inline-flex;
+        height: 2.75rem;
+        width: 2.75rem;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.75rem;
+        color: var(--color-gold);
+        border: 1px solid rgb(212 160 23 / 0.35);
+        background: rgb(212 160 23 / 0.08);
     }
 
     /* Carousel dots (bottom-right of the hero) */
@@ -226,9 +319,11 @@
         background: rgb(212 160 23 / 0.06);
     }
 
-    /* Gooey image-morph stage: two stacked layers cross-dissolved with a blur
-       ramp by the heroMorph Alpine component. Opacity/filter are driven inline
-       in JS; these defaults just avoid a flash before Alpine boots. */
+    /* Gooey image-morph stage: two stacked layers cross-dissolved in JS.
+       A light lift on brightness/saturation keeps the vehicles vivid under the scrims. */
+    .hero-morph {
+        filter: brightness(1.12) saturate(1.1);
+    }
     .hero-morph img[data-hero-img] { opacity: 0; transition: none; }
     .hero-morph img[data-hero-img="1"] { opacity: 1; }
 }

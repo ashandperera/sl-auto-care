@@ -34,9 +34,9 @@ function initHeroMorph() {
     }
     if (!vehicles.length) return;
 
-    const morphTime = 1.1; // seconds of blur-dissolve
-    const cooldownTime = 2.6; // seconds each vehicle dwells
-    const maxBlur = 26; // px cap so large photos don't smear off-screen
+    const morphTime = 2.5; // seconds — cross-dissolve between vehicles
+    const cooldownTime = 10.0; // seconds each vehicle dwells before fading
+    const maxBlur = 3; // subtle mid-transition softening only
     const len = vehicles.length;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -56,10 +56,19 @@ function initHeroMorph() {
         dots.forEach((d) => d.setAttribute('aria-current', String(Number(d.dataset.index) === i)));
     };
 
+    const showDwell = () => {
+        morph = 0;
+        const front = Number(img1.dataset.i) === display ? img1 : img2;
+        const back = front === img1 ? img2 : img1;
+        front.style.filter = '';
+        front.style.opacity = '1';
+        back.style.filter = '';
+        back.style.opacity = '0';
+    };
+
     setSrc(img1, 0);
-    img1.style.opacity = '1';
     setSrc(img2, 1 % len);
-    img2.style.opacity = '0';
+    showDwell();
     updateDots(0);
 
     dots.forEach((d) => {
@@ -69,9 +78,8 @@ function initHeroMorph() {
             if (reduce) {
                 display = i;
                 setSrc(img1, i);
-                img1.style.opacity = '1';
-                img1.style.filter = '';
-                img2.style.opacity = '0';
+                setSrc(img2, (i + 1) % len);
+                showDwell();
                 updateDots(i);
                 return;
             }
@@ -83,18 +91,17 @@ function initHeroMorph() {
     if (reduce || len < 2) return; // static first frame; pills still swap
 
     const setMorph = (fraction) => {
-        img2.style.filter = `blur(${Math.min(8 / fraction - 8, maxBlur)}px)`;
-        img2.style.opacity = `${Math.pow(fraction, 0.4)}`;
-        const g = 1 - fraction;
-        img1.style.filter = `blur(${Math.min(8 / g - 8, maxBlur)}px)`;
-        img1.style.opacity = `${Math.pow(g, 0.4)}`;
+        // Linear opacity crossfade; a tiny symmetric blur hump mid-transition
+        // keeps edges soft without the obvious "gooey" smear.
+        const blurAmount = maxBlur * Math.sin(fraction * Math.PI);
+        const blur = blurAmount > 0.15 ? `blur(${blurAmount}px)` : '';
+        img2.style.filter = blur;
+        img2.style.opacity = `${fraction}`;
+        img1.style.filter = blur;
+        img1.style.opacity = `${1 - fraction}`;
     };
     const doCooldown = () => {
-        morph = 0;
-        img2.style.filter = '';
-        img2.style.opacity = '1';
-        img1.style.filter = '';
-        img1.style.opacity = '0';
+        showDwell();
     };
     const doMorph = () => {
         morph -= cooldown;
@@ -163,10 +170,15 @@ if (prefersReduced || !('IntersectionObserver' in window)) {
     revealEls.forEach((el) => observer.observe(el));
 }
 
-// Shrink/blur the sticky header once the page is scrolled.
+// Sticky header + homepage brand swap (hero logo ↔ nav logo/text).
 const header = document.querySelector('[data-site-header]');
 if (header) {
-    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    const scrollThreshold = 32;
+    const onScroll = () => {
+        const scrolled = window.scrollY > scrollThreshold;
+        header.classList.toggle('is-scrolled', scrolled);
+        document.body.classList.toggle('is-scrolled', scrolled);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 }

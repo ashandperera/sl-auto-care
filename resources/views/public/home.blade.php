@@ -31,7 +31,7 @@
         ['key' => 'toyota',     'label' => 'Toyota Aqua',  'img' => 'images/hero_section/hero_toyota.png'],
     ];
     $heroStats = [
-        ['icon' => 'car',          'n' => '1500+',  'l' => 'Vehicles Serviced'],
+        ['icon' => 'car',          'n' => '16,868+',  'l' => 'Vehicles Serviced'],
         ['icon' => 'check-circle', 'n' => '7 Days', 'l' => 'A Week Available'],
         ['icon' => 'clock',        'n' => '8AM–6PM','l' => 'Opening Hours'],
         ['icon' => 'shield-check', 'n' => 'Premium','l' => 'Care Promise'],
@@ -53,57 +53,64 @@
     <div class="hero-morph absolute inset-0 -z-20" aria-hidden="true">
         <img data-hero-img="1" src="{{ asset($heroVehicles[0]['img']) }}"
              alt="S&L Auto Care — featured vehicle on the detailing stage"
-             class="absolute inset-0 h-full w-full object-cover object-center will-change-[opacity,filter]"
+             class="absolute inset-0 h-full w-full object-cover object-[70%_center] lg:object-[right_center] will-change-[opacity,filter]"
              width="1672" height="941" loading="eager" fetchpriority="high">
         <img data-hero-img="2" src="{{ asset($heroVehicles[1]['img']) }}" alt=""
-             class="absolute inset-0 h-full w-full object-cover object-center will-change-[opacity,filter]"
+             class="absolute inset-0 h-full w-full object-cover object-[70%_center] lg:object-[right_center] will-change-[opacity,filter]"
              width="1672" height="941" loading="eager">
     </div>
-    {{-- Legibility scrims (keep the left copy readable across all scenes) --}}
-    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/75 to-transparent" aria-hidden="true"></div>
-    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-transparent to-ink/50" aria-hidden="true"></div>
+    {{-- Legibility scrims: darken only behind the left copy; keep the vehicle side open --}}
+    <div class="absolute inset-y-0 left-0 -z-10 w-full max-w-xl bg-gradient-to-r from-ink via-ink/45 to-transparent lg:max-w-2xl" aria-hidden="true"></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink/25 via-transparent to-ink/15" aria-hidden="true"></div>
 
     {{-- Upper area: copy + stats + dots --}}
-    <div class="relative mx-auto flex w-full max-w-7xl flex-1 items-center px-4 pt-10 pb-8">
-        {{-- Floating stats card (top-right) --}}
-        <dl class="hero-stats absolute right-4 top-4 z-20 hidden grid-cols-4 gap-5 rounded-2xl px-6 py-5 lg:grid">
-            @foreach($heroStats as $stat)
-                <div class="text-center">
-                    <span class="mx-auto mb-2 inline-flex h-9 w-9 items-center justify-center rounded-lg text-gold ring-1 ring-gold/30">
-                        <x-icon :name="$stat['icon']" class="w-5 h-5"/>
-                    </span>
-                    <dd class="font-numeric text-lg font-bold leading-none text-white">{{ $stat['n'] }}</dd>
-                    <dt class="mt-1 text-[11px] leading-tight text-white/55">{{ $stat['l'] }}</dt>
-                </div>
-            @endforeach
-        </dl>
-
-        {{-- Left: copy --}}
-        <div class="max-w-xl" data-reveal>
-            <p class="eyebrow"><x-icon name="map-pin" class="w-4 h-4"/> Makola, Kiribathgoda</p>
-
-            <h1 class="hero-headline mt-5 text-5xl sm:text-6xl lg:text-[4.25rem]">
-                Excellence<br>
-                in every <span class="text-gradient-gold italic">detail.</span><br>
-                Every time.
-            </h1>
-
-            <div class="hero-rule mt-7"></div>
-
-            <p class="mt-6 max-w-md text-base leading-relaxed text-white/70">
-                Premium auto care with meticulous attention. From advanced protection to
-                precision service, we elevate every drive.
-            </p>
-
-            <div class="mt-8 flex flex-wrap items-center gap-3">
-                <a href="{{ route('booking.create') }}" class="btn btn-primary">Book Appointment <x-icon name="arrow-right" class="w-4 h-4"/></a>
-                <a href="{{ route('services.index') }}" class="btn btn-ghost-light">Explore Services <x-icon name="arrow-right" class="w-4 h-4"/></a>
-            </div>
-
-            <a href="{{ $settings->get('business.map_url') }}" rel="noopener" target="_blank"
-               class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-gold transition hover:text-gold-300">
-                <x-icon name="navigation" class="w-4 h-4"/> Get Directions <x-icon name="chevron-right" class="w-4 h-4"/>
+    <div class="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pb-8 pt-24 lg:pt-28">
+        <div class="w-full" data-reveal>
+            <a href="{{ route('home') }}" class="hero-brand group mb-8 inline-block lg:mb-10" data-hero-brand aria-label="{{ $settings->get('business.name') }} — home">
+                <img src="{{ asset('images/logo.png') }}" alt="" class="hero-brand-logo h-14 w-auto sm:h-16 lg:h-[4.5rem]" width="160" height="126" role="presentation">
             </a>
+
+            <div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-x-10 xl:gap-x-14">
+                <div class="max-w-xl">
+                    <h1 class="hero-headline text-4xl sm:text-5xl lg:text-[3.35rem]">
+                        Excellence<br>
+                        in every <span class="text-gradient-gold italic">detail.</span><br>
+                        Every time.
+                    </h1>
+
+                    <div class="hero-rule mt-7"></div>
+
+                    <p class="mt-6 max-w-md text-base leading-relaxed text-white/70">
+                        Premium auto care with meticulous attention. From advanced protection to
+                        precision service, we elevate every drive.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap items-center gap-3">
+                        <a href="{{ route('booking.create') }}" class="btn btn-primary">Book Appointment <x-icon name="arrow-right" class="w-4 h-4"/></a>
+                        <a href="{{ route('services.index') }}" class="btn btn-ghost-light">Explore Services <x-icon name="arrow-right" class="w-4 h-4"/></a>
+                    </div>
+
+                    <a href="{{ $settings->get('business.map_url') }}" rel="noopener" target="_blank"
+                       class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-gold transition hover:text-gold-300">
+                        <x-icon name="navigation" class="w-4 h-4"/> Get Directions <x-icon name="chevron-right" class="w-4 h-4"/>
+                    </a>
+                </div>
+
+                {{-- Stats: vertical stack, top-aligned with the headline --}}
+                <dl class="hero-stats hidden lg:block lg:self-start">
+                    @foreach($heroStats as $stat)
+                        <div class="hero-stat">
+                            <span class="hero-stat-ico">
+                                <x-icon :name="$stat['icon']" class="w-5 h-5"/>
+                            </span>
+                            <div class="min-w-0">
+                                <dd class="font-numeric text-lg font-bold leading-none text-white">{{ $stat['n'] }}</dd>
+                                <dt class="mt-1.5 text-xs leading-snug text-white/55">{{ $stat['l'] }}</dt>
+                            </div>
+                        </div>
+                    @endforeach
+                </dl>
+            </div>
         </div>
 
         {{-- Carousel dots (bottom-right) --}}
@@ -117,7 +124,7 @@
     </div>
 
     {{-- Capability strip (bottom band) --}}
-    <div class="relative z-10 border-t border-white/10 bg-ink/40 backdrop-blur-sm">
+    <div class="relative z-10 border-t border-white/10 bg-ink/20 backdrop-blur-sm">
         <ul class="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-5 px-4 py-5 sm:grid-cols-3 lg:grid-cols-5">
             @foreach($heroCaps as $cap)
                 <li class="hero-cap">
@@ -132,14 +139,14 @@
     </div>
 </section>
 
-{{-- ============ CAPABILITIES STRIP ============ --}}
+<!-- {{-- ============ CAPABILITIES STRIP ============ --}}
 <section class="border-y border-white/10 bg-surface">
     <div class="mx-auto max-w-7xl px-4 py-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-semibold text-cream/70">
         @foreach(['Vehicle Detailing','Paint Protection','Oil & Lubrication','Mechanical Repairs','EFI Tuning & Diagnostics','Genuine Parts'] as $cap)
             <span class="inline-flex items-center gap-2"><x-icon name="check-circle" class="w-4 h-4 text-gold"/> {{ $cap }}</span>
         @endforeach
     </div>
-</section>
+</section> -->
 
 {{-- ============ FEATURED SERVICES (BENTO) ============ --}}
 <section class="mx-auto max-w-7xl px-4 py-20">

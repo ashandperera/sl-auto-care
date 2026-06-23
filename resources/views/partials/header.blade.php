@@ -12,21 +12,31 @@
     }
     $nav[] = ['route' => 'about', 'label' => 'About'];
     $nav[] = ['route' => 'contact', 'label' => 'Contact'];
+    $isHome = request()->routeIs('home');
 @endphp
 
 <header data-site-header
+        @if($isHome) data-home-header @endif
         x-data="{ open: false }"
-        class="sticky top-0 z-40 transition-all duration-300 [&.is-scrolled]:bg-ink/90 [&.is-scrolled]:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] [&.is-scrolled]:border-b [&.is-scrolled]:border-white/10 [&.is-scrolled]:backdrop-blur-md bg-ink/40 backdrop-blur-sm">
+        @class([
+            'top-0 z-40 transition-all duration-300',
+            'fixed inset-x-0 bg-transparent [&.is-scrolled]:bg-ink/95 [&.is-scrolled]:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] [&.is-scrolled]:border-b [&.is-scrolled]:border-white/10 [&.is-scrolled]:backdrop-blur-md' => $isHome,
+            'sticky bg-ink/40 backdrop-blur-sm [&.is-scrolled]:bg-ink/90 [&.is-scrolled]:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] [&.is-scrolled]:border-b [&.is-scrolled]:border-white/10 [&.is-scrolled]:backdrop-blur-md' => ! $isHome,
+        ])>
     <div class="mx-auto max-w-7xl px-4">
-        <div class="flex items-center justify-between h-[68px]">
-            <a href="{{ route('home') }}" class="flex items-center gap-3 group" aria-label="{{ $settings->get('business.name') }} — home">
-                <span class="rounded-xl bg-white shadow-sm ring-1 ring-black/5 p-1.5">
-                    <img src="{{ asset('images/logo.jpg') }}" alt="{{ $settings->get('business.name') }} logo"
-                         class="h-10 w-auto rounded-lg" width="110" height="40">
+        <div class="grid h-[68px] grid-cols-[1fr_auto_1fr] items-center">
+            <a href="{{ route('home') }}" class="site-brand group flex min-w-0 items-center justify-self-start overflow-hidden" aria-label="{{ $settings->get('business.name') }} — home">
+                @if($isHome)
+                    <span class="site-brand-logo-wrap" aria-hidden="true">
+                        <img src="{{ asset('images/logo.png') }}" alt="" class="site-brand-logo" width="120" height="94" role="presentation">
+                    </span>
+                @endif
+                <span class="site-brand-name font-heading text-sm font-bold uppercase tracking-[0.12em] text-cream transition-colors group-hover:text-gold sm:text-base">
+                    {{ $settings->get('business.name') }}
                 </span>
             </a>
 
-            <nav class="hidden md:flex items-center gap-7" aria-label="Primary">
+            <nav class="hidden items-center gap-7 justify-self-center md:flex" aria-label="Primary">
                 @foreach($nav as $item)
                     <a href="{{ route($item['route']) }}"
                        class="nav-link {{ request()->routeIs($item['route']) ? 'text-gold' : 'text-cream hover:text-gold' }}"
@@ -36,24 +46,26 @@
                 @endforeach
             </nav>
 
-            <div class="hidden md:flex items-center gap-2">
-                @if($waNormalised)
-                    <a href="https://wa.me/{{ ltrim($waNormalised, '+') }}" rel="noopener"
-                       class="btn btn-outline !px-4 !py-2.5" aria-label="WhatsApp us">
-                        <x-icon name="whatsapp" class="w-5 h-5 text-[#25D366]" />
-                        <span class="text-cream">WhatsApp</span>
+            <div class="flex items-center justify-end gap-2 justify-self-end">
+                <div class="hidden items-center gap-2 md:flex">
+                    @if($waNormalised)
+                        <a href="https://wa.me/{{ ltrim($waNormalised, '+') }}" rel="noopener"
+                           class="btn btn-outline !px-4 !py-2.5" aria-label="WhatsApp us">
+                            <x-icon name="whatsapp" class="w-5 h-5 text-[#25D366]" />
+                            <span class="text-cream">WhatsApp</span>
+                        </a>
+                    @endif
+                    <a href="{{ route('booking.create') }}" class="btn btn-primary !px-5 !py-2.5">
+                        Book a Service <x-icon name="arrow-right" class="w-4 h-4" />
                     </a>
-                @endif
-                <a href="{{ route('booking.create') }}" class="btn btn-primary !px-5 !py-2.5">
-                    Book a Service <x-icon name="arrow-right" class="w-4 h-4" />
-                </a>
-            </div>
+                </div>
 
-            <button type="button" class="md:hidden inline-flex items-center justify-center rounded-xl p-2.5 text-cream ring-1 ring-white/15 bg-white/5"
-                    @click="open = !open" :aria-expanded="open.toString()" aria-controls="mobile-nav" aria-label="Toggle menu">
-                <x-icon name="menu" x-show="!open" class="w-6 h-6" />
-                <x-icon name="x" x-show="open" x-cloak class="w-6 h-6" />
-            </button>
+                <button type="button" class="inline-flex items-center justify-center rounded-xl p-2.5 text-cream ring-1 ring-white/15 bg-white/5 md:hidden"
+                        @click="open = !open" :aria-expanded="open.toString()" aria-controls="mobile-nav" aria-label="Toggle menu">
+                    <x-icon name="menu" x-show="!open" class="w-6 h-6" />
+                    <x-icon name="x" x-show="open" x-cloak class="w-6 h-6" />
+                </button>
+            </div>
         </div>
     </div>
 
