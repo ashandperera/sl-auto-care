@@ -55,8 +55,26 @@ class Preflight extends Command
         $required[] = $this->result('private storage writable', $this->storageWritable());
         $warnings[] = $this->result('public storage symlink', is_link(public_path('storage')) || file_exists(public_path('storage')), 'run php artisan storage:link');
 
-        // Mail.
-        $warnings[] = $this->result('mail from address', (string) config('mail.from.address') !== '' && ! str_contains((string) config('mail.from.address'), 'yourdomain'), 'set a real MAIL_FROM_ADDRESS / SMTP');
+        // Mail — warn when not deliverable (log driver or placeholder from).
+        $mailer = (string) config('mail.default');
+        $from = (string) config('mail.from.address');
+        $mailDeliverable = $mailer !== 'log' && $mailer !== 'array';
+        $fromReal = $from !== '' && ! str_contains($from, 'yourdomain') && ! str_contains($from, 'example.com');
+        $warnings[] = $this->result(
+            'mail delivery (not log/array)',
+            $mailDeliverable,
+            $mailDeliverable ? $mailer : 'MAIL_MAILER=log — set smtp or sendmail on production',
+        );
+        $warnings[] = $this->result(
+            'mail from address',
+            $fromReal,
+            $fromReal ? $from : 'set a real MAIL_FROM_ADDRESS matching your SMTP account',
+        );
+        $warnings[] = $this->result(
+            'booking alert recipient',
+            filter_var((string) config('business.booking_alert_to'), FILTER_VALIDATE_EMAIL) !== false,
+            'set BOOKING_ALERT_TO to the inbox that should receive new bookings',
+        );
 
         $this->line('');
         $this->line('<options=bold>Required</>');

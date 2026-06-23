@@ -18,6 +18,23 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | SMTP scheme (TLS / SSL)
+    |--------------------------------------------------------------------------
+    |
+    | Laravel 12 uses MAIL_SCHEME (smtp | smtps) or a full MAIL_URL. For cPanel
+    | and older .env files that still set MAIL_ENCRYPTION, we map tls → smtp and
+    | ssl → smtps when MAIL_SCHEME is not set.
+    |
+    */
+
+    'scheme' => env('MAIL_SCHEME') ?: match (strtolower((string) env('MAIL_ENCRYPTION', ''))) {
+        'ssl' => 'smtps',
+        'tls' => 'smtp',
+        default => null,
+    },
+
+    /*
+    |--------------------------------------------------------------------------
     | Mailer Configurations
     |--------------------------------------------------------------------------
     |
@@ -39,7 +56,7 @@ return [
 
         'smtp' => [
             'transport' => 'smtp',
-            'scheme' => env('MAIL_SCHEME'),
+            'scheme' => env('MAIL_SCHEME', config('mail.scheme')),
             'url' => env('MAIL_URL'),
             'host' => env('MAIL_HOST', '127.0.0.1'),
             'port' => env('MAIL_PORT', 2525),

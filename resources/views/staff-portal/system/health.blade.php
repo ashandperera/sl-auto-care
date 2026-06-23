@@ -26,4 +26,28 @@
         @endforeach
     </dl>
 </div>
+
+<div class="mt-6 bg-white border rounded-lg p-6">
+    <h2 class="font-semibold text-navy">When emails are sent</h2>
+    <ul class="mt-3 list-disc pl-5 text-sm text-charcoal/80 space-y-1">
+        @foreach($mailHints as $hint)
+            <li>{{ $hint }}</li>
+        @endforeach
+    </ul>
+</div>
+
+@if($recentMailFailures->isNotEmpty())
+<div class="mt-6 bg-white border border-accent-red/30 rounded-lg p-6">
+    <h2 class="font-semibold text-navy">Recent failed booking alerts</h2>
+    <ul class="mt-3 text-sm space-y-2">
+        @foreach($recentMailFailures as $log)
+            <li class="rounded border border-black/5 p-3">
+                <p class="font-medium">{{ $log->subject }}</p>
+                <p class="text-charcoal/60">To {{ $log->recipient }} · {{ $log->created_at?->timezone(config('business.timezone'))->format('j M Y, g:i A') }}</p>
+                <p class="mt-1 text-accent-red text-xs break-words">{{ $log->error }}</p>
+            </li>
+        @endforeach
+    </ul>
+</div>
+@endif
 @endsection
