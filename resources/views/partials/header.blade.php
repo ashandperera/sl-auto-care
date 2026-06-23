@@ -23,7 +23,7 @@
             'sticky bg-ink/40 backdrop-blur-sm [&.is-scrolled]:bg-ink/90 [&.is-scrolled]:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] [&.is-scrolled]:border-b [&.is-scrolled]:border-white/10 [&.is-scrolled]:backdrop-blur-md' => ! $isHome,
         ])>
     <div class="mx-auto max-w-7xl px-4">
-        <div class="grid h-[68px] grid-cols-[1fr_auto_1fr] items-center">
+        <div class="header-bar grid h-[68px] grid-cols-[1fr_auto_1fr] items-center">
             <a href="{{ route('home') }}" class="site-brand group flex min-w-0 items-center justify-self-start overflow-hidden" aria-label="{{ $settings->get('business.name') }} — home">
                 @if($isHome)
                     <span class="site-brand-logo-wrap" aria-hidden="true">
@@ -31,7 +31,8 @@
                     </span>
                 @endif
                 <span class="site-brand-name font-heading text-sm font-bold uppercase tracking-[0.12em] text-cream transition-colors group-hover:text-gold sm:text-base">
-                    {{ $settings->get('business.name') }}
+                    <span class="site-brand-full">{{ $settings->get('business.name') }}</span>
+                    <span class="site-brand-short">S&amp;L</span>
                 </span>
             </a>
 
@@ -59,7 +60,7 @@
                     </a>
                 </div>
 
-                <button type="button" class="inline-flex items-center justify-center rounded-xl p-2.5 text-cream ring-1 ring-white/15 bg-white/5 md:hidden"
+                <button type="button" class="mobile-nav-toggle inline-flex items-center justify-center rounded-xl p-2.5 text-cream ring-1 ring-white/15 bg-white/5 md:hidden"
                         data-mobile-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle menu">
                     <x-icon name="menu" class="w-6 h-6 nav-icon-menu" />
                     <x-icon name="x" class="w-6 h-6 nav-icon-close" />

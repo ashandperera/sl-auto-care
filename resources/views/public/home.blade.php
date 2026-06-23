@@ -53,10 +53,10 @@
     <div class="hero-morph absolute inset-0 -z-20" aria-hidden="true">
         <img data-hero-img="1" src="{{ asset($heroVehicles[0]['img']) }}"
              alt="S&L Auto Care — featured vehicle on the detailing stage"
-             class="absolute inset-0 h-full w-full object-cover object-[70%_center] lg:object-[right_center] will-change-[opacity,filter]"
+             class="absolute inset-0 h-full w-full object-cover md:object-[70%_center] lg:object-[right_center] will-change-[opacity,filter]"
              width="1672" height="941" loading="eager" fetchpriority="high">
         <img data-hero-img="2" src="{{ asset($heroVehicles[1]['img']) }}" alt=""
-             class="absolute inset-0 h-full w-full object-cover object-[70%_center] lg:object-[right_center] will-change-[opacity,filter]"
+             class="absolute inset-0 h-full w-full object-cover md:object-[70%_center] lg:object-[right_center] will-change-[opacity,filter]"
              width="1672" height="941" loading="eager">
     </div>
     {{-- Legibility scrims: darken only behind the left copy; keep the vehicle side open --}}
@@ -126,7 +126,25 @@
 
     {{-- Capability strip (bottom band) --}}
     <div class="hero-cap-strip relative z-10 shrink-0 border-t border-white/10 bg-ink/20 backdrop-blur-sm">
-        <ul class="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-3 px-4 py-3 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-5 lg:gap-x-6 lg:py-4">
+        {{-- Mobile: slow horizontal carousel (original hero-cap design) --}}
+        <div class="hero-cap-carousel md:hidden" data-hero-cap-carousel>
+            <div class="hero-cap-carousel-viewport">
+                <ul class="hero-cap-carousel-track">
+                    @foreach($heroCaps as $cap)
+                        <li class="hero-cap">
+                            <span class="hero-cap-ico"><x-icon :name="$cap['icon']" class="w-5 h-5"/></span>
+                            <span class="min-w-0">
+                                <span class="block text-sm font-semibold text-white">{{ $cap['t'] }}</span>
+                                <span class="block text-xs text-white/55">{{ $cap['s'] }}</span>
+                            </span>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        </div>
+
+        {{-- Tablet / desktop: grid --}}
+        <ul class="mx-auto hidden max-w-7xl grid-cols-2 gap-x-4 gap-y-3 px-4 py-3 sm:grid-cols-3 sm:gap-x-5 md:grid lg:grid-cols-5 lg:gap-x-6 lg:py-4">
             @foreach($heroCaps as $cap)
                 <li class="hero-cap">
                     <span class="hero-cap-ico"><x-icon :name="$cap['icon']" class="w-5 h-5"/></span>

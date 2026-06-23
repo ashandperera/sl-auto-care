@@ -170,7 +170,7 @@ if (prefersReduced || !('IntersectionObserver' in window)) {
     revealEls.forEach((el) => observer.observe(el));
 }
 
-// Sticky header + homepage brand swap (hero logo ↔ nav logo/text).
+// Sticky header background + mobile brand layout; nav logo swap when hero logo scrolls away.
 const header = document.querySelector('[data-site-header]');
 if (header) {
     const scrollThreshold = 32;
@@ -181,6 +181,135 @@ if (header) {
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
+}
+
+function initHeroBrandNavSwap() {
+    const heroBrand = document.querySelector('[data-hero-brand]');
+    if (!heroBrand) return;
+
+    let observer;
+
+    const bind = () => {
+        const headerEl = document.querySelector('[data-site-header]');
+        const top = headerEl ? Math.ceil(headerEl.getBoundingClientRect().height) : 68;
+
+        if (observer) {
+            observer.disconnect();
+        }
+
+        observer = new IntersectionObserver(([entry]) => {
+            document.body.classList.toggle('hero-logo-passed', !entry.isIntersecting);
+        }, {
+            root: null,
+            rootMargin: `-${top}px 0px 0px 0px`,
+            threshold: 0,
+        });
+
+        observer.observe(heroBrand);
+    };
+
+    bind();
+    window.addEventListener('resize', bind, { passive: true });
+}
+
+function initHeroCapCarousel() {
+    const root = document.querySelector('[data-hero-cap-carousel]');
+    if (!root) return;
+
+    const viewport = root.querySelector('.hero-cap-carousel-viewport');
+    const track = root.querySelector('.hero-cap-carousel-track');
+    if (!viewport || !track) return;
+
+    const mq = window.matchMedia('(min-width: 768px)');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let originals = Array.from(track.children);
+    const total = originals.length;
+    if (total < 2) return;
+
+    let slides = [];
+    let index = 1;
+    let timer = null;
+    let slideRatio = 0.5;
+    let realCount = total;
+
+    const build = () => {
+        track.innerHTML = '';
+        originals.forEach((node) => track.appendChild(node));
+
+        const cloneFirst = originals[0].cloneNode(true);
+        const cloneLast = originals[total - 1].cloneNode(true);
+        cloneFirst.setAttribute('aria-hidden', 'true');
+        cloneLast.setAttribute('aria-hidden', 'true');
+        track.insertBefore(cloneLast, originals[0]);
+        track.appendChild(cloneFirst);
+
+        slides = Array.from(track.children);
+        realCount = total;
+        index = 1;
+    };
+
+    const setActive = () => {
+        slides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
+    };
+
+    const offsetFor = (i) => {
+        const vw = viewport.offsetWidth;
+        const slideWidth = vw * slideRatio;
+        return (vw - slideWidth) / 2 - i * slideWidth;
+    };
+
+    const applyTransform = (animate = true) => {
+        if (!animate) {
+            track.style.transition = 'none';
+        }
+        track.style.transform = `translate3d(${offsetFor(index)}px, 0, 0)`;
+        setActive();
+        if (!animate) {
+            requestAnimationFrame(() => {
+                track.style.transition = '';
+            });
+        }
+    };
+
+    const goTo = (next, animate = true) => {
+        index = next;
+        applyTransform(animate);
+    };
+
+    const onTransitionEnd = (event) => {
+        if (event.target !== track || event.propertyName !== 'transform') return;
+
+        if (index === 0) {
+            goTo(realCount, false);
+        } else if (index === realCount + 1) {
+            goTo(1, false);
+        }
+    };
+
+    const tick = () => goTo(index + 1);
+
+    const stop = () => {
+        if (timer !== null) {
+            window.clearInterval(timer);
+            timer = null;
+        }
+    };
+
+    const start = () => {
+        stop();
+        build();
+        applyTransform(false);
+
+        if (mq.matches || reduce) return;
+
+        timer = window.setInterval(tick, 5500);
+    };
+
+    track.addEventListener('transitionend', onTransitionEnd);
+    mq.addEventListener('change', start);
+    window.addEventListener('resize', () => applyTransform(false), { passive: true });
+    start();
 }
 
 // ============================================================
@@ -341,6 +470,8 @@ function initCopyAddress() {
 }
 
 initMobileNav();
+initHeroBrandNavSwap();
+initHeroCapCarousel();
 initCounters();
 initHeroParticles();
 initProcessLines();

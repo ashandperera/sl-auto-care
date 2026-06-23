@@ -9,7 +9,8 @@
 <footer class="relative mt-20 bg-ink text-white overflow-hidden">
     <div class="absolute inset-0 bg-grid opacity-60" aria-hidden="true"></div>
 
-    {{-- CTA band --}}
+    {{-- CTA band (hidden on homepage — hero already has booking CTAs) --}}
+    @unless(request()->routeIs('home'))
     <div class="relative mx-auto max-w-7xl px-4 pt-14">
         <div class="glass-dark rounded-3xl px-6 py-10 sm:px-10 flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
@@ -22,8 +23,12 @@
             </div>
         </div>
     </div>
+    @endunless
 
-    <div class="relative mx-auto max-w-7xl px-4 py-12 grid gap-10 md:grid-cols-4">
+    <div @class([
+        'relative mx-auto max-w-7xl px-4 py-12 grid gap-10 md:grid-cols-4',
+        'pt-14' => request()->routeIs('home'),
+    ])>
         <div class="md:col-span-1">
             <span class="inline-flex rounded-xl bg-white p-2 shadow-sm">
                 <img src="{{ asset('images/logo.jpg') }}" alt="{{ $settings->get('business.name') }} logo" class="h-10 w-auto rounded-lg" width="110" height="40">
